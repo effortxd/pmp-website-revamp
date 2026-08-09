@@ -1,26 +1,31 @@
 # Perpetual Memorial Park — Website Revamp (prototype)
 
-A complete redesign of perpetual.com.my as a fast, SEO-friendly static site in the
-Perpetual brand system (ivory paper · deep forest · bronze accent · Playfair
-Display + Inter). Built Aug 2026 from a full crawl of the live site — every fact,
-price, address and Chinese name comes from published Perpetual content
-(see `research/`).
+A complete redesign of perpetual.com.my as a fast, SEO-friendly bilingual static
+site in the official brand palette (deep forest structure · burnt orange #ba4a00
+from the logo · amber #f5b041 · cream paper) with editorial typography
+(Cormorant Garamond + Inter + Noto Serif SC, Ma Shan Zheng brush for marks).
+Built Aug 2026 from a full crawl of the live site, its social channels, Google
+reviews and competitor teardowns — every fact, price, address and Chinese name
+verified against published Perpetual content (see `research/`).
 
 ## View it
 
-Open `index.html` in a browser, or serve the folder:
-
 ```bash
-python -m http.server 8123 --directory "C:/Users/Jesmon/PMP - Revamp"
+python "C:/Users/Jesmon/PMP - Revamp/serve.py" 8123
 ```
 
-## Pages (13)
+(`serve.py` sends no-cache headers so edits always show. Or just open `index.html`.)
+
+## Pages (14 EN + 14 中文 in `zh/`)
 
 index · about · perpetual-care (charity, "We Give What We Take") ·
-landed-plots · urn-compartments · heng-ding-lou (HDL 恒定楼 flagship) ·
-promotions (5 real current promos) · locations (3 parks + HQ + 2 galleries) ·
-traditions · news-events (ritual calendar + press) · faq (17 real FAQs) ·
-contact (WhatsApp-first + find-your-plan helper) · careers (11 real openings)
+**products (all 151 real SKUs with published 3-tier pricing, filterable,
+regenerate via `python scripts/build-products.py`)** ·
+landed-plots · urn-compartments · heng-ding-lou (HDL 恒定楼 "The Terrace of
+Eternal Faith") · promotions (5 real current promos) · locations (3 parks with
+the brand's own drone/statue videos + HQ + 2 galleries) · traditions ·
+news-events (ritual calendar + press) · faq (17 real FAQs) · contact
+(WhatsApp-first + find-your-plan helper) · careers (11 real openings)
 
 ## Key improvements over the live site
 
@@ -57,7 +62,14 @@ prototype; swap for exported assets in production.
    200101012870 (548627-P) — legal should confirm the correct attribution.
 3. **Prices** — all shown figures are already published on the live site,
    framed as "from RM…" + "indicative" footnotes; confirm before launch.
-4. **HDL Chinese name** — standardised to 恒定楼 (as the live site's page title);
-   press coverage used 恒鼎楼.
-5. **Hotline** — used 1300 88 8889 (current FAQ); old news mentions
-   1700 828993 — retire one officially.
+4. **HDL Chinese name** — 恒定楼 confirmed against the official logo
+   ("The Terrace of Eternal Faith"); press coverage that wrote 恒鼎楼 is wrong.
+   Likewise verified: 宁祥阁 (hall signage photo), 万富殿, 观好园.
+5. **Hotline** — used 1300 88 8889 site-wide (current FAQ). Social listings
+   suggest Ipoh may use 1-300-80-8889, and old news mentions 1700 828993 —
+   confirm the official number(s) per park.
+6. **Bahasa Malaysia** — the live site has no BM content, so the switcher ships
+   EN/中文 only; add BM when official copy exists.
+7. **Security & trust messaging** — reviews raised security concerns after the
+   March 2026 Kulai incident; a "how we care for the park" section is drafted
+   nowhere yet because only verified measures should be published.
