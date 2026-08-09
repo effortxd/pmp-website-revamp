@@ -164,7 +164,9 @@ p { margin: 0 0 1em; }
 
 /* ---------- Top utility bar — brand orange, as on the live site ---------- */
 .topbar { background: var(--pmp-bronze); color: rgba(255, 255, 255, 0.92); font-size: 12.5px; }
-.topbar__inner { display: flex; align-items: center; gap: 26px; min-height: 40px; }
+.topbar__inner { display: flex; align-items: center; gap: 26px; min-height: 40px; padding-left: 148px; }
+@media (max-width: 800px) { .topbar__inner { padding-left: 72px; gap: 16px; } }
+@media (max-width: 640px) { .topbar__inner { padding-left: 70px; gap: 14px; font-size: 12px; } }
 .topbar a { color: rgba(255, 255, 255, 0.92); font-weight: 600; }
 .topbar a:hover { color: #fff; text-decoration: underline; }
 .topbar__spacer { margin-left: auto; }
@@ -194,8 +196,8 @@ html[lang^="zh"].scrolled .brand-plaque {
   background-image: url("https://www.perpetual.com.my/perpetual-zh.svg");
 }
 @media (max-width: 800px) {
-  .brand-plaque { width: 50px; height: 70px; top: -30px; }
-  html.scrolled .brand-plaque { width: 96px; height: 34px; }
+  .brand-plaque { width: 44px; height: 62px; top: -22px; left: 14px; }
+  html.scrolled .brand-plaque { width: 84px; height: 30px; }
 }
 
 /* ---------- Opening splash — exact choreography of perpetual.com.my
