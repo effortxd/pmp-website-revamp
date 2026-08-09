@@ -145,6 +145,7 @@ p { margin: 0 0 1em; }
   right: -0.06em; bottom: -0.14em;
 }
 .section--forest .wm { -webkit-text-stroke-color: rgba(245, 176, 65, .13); }
+.section:has(> .wm) { overflow: hidden; }
 .section > .container { position: relative; z-index: 1; }
 
 /* ornamental rule — hairline with a diamond */
@@ -159,16 +160,82 @@ p { margin: 0 0 1em; }
   margin: 6px 12px 0 0; color: var(--pmp-bronze-dark);
 }
 
-/* ---------- Top utility bar ---------- */
-.topbar { background: var(--pmp-forest-deep); color: rgba(246, 241, 232, 0.75); font-size: 12.5px; }
-.topbar__inner { display: flex; align-items: center; gap: 26px; min-height: 38px; }
-.topbar a { color: rgba(246, 241, 232, 0.85); }
-.topbar a:hover { color: #f7c463; text-decoration: none; }
+/* ---------- Top utility bar — brand orange, as on the live site ---------- */
+.topbar { background: var(--pmp-bronze); color: rgba(255, 255, 255, 0.92); font-size: 12.5px; }
+.topbar__inner { display: flex; align-items: center; gap: 26px; min-height: 40px; }
+.topbar a { color: rgba(255, 255, 255, 0.92); font-weight: 600; }
+.topbar a:hover { color: #fff; text-decoration: underline; }
 .topbar__spacer { margin-left: auto; }
 .topbar .lang { border: 0; gap: 14px; }
-.topbar .lang a, .topbar .lang span { padding: 0; font-size: 12.5px; font-weight: 600; color: rgba(246,241,232,.55); }
-.topbar .lang [aria-current="true"] { background: none; color: #f7c463; }
+.topbar .lang a, .topbar .lang span { padding: 0; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.72); }
+.topbar .lang [aria-current="true"] { background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .topbar__hide-sm { display: none; } }
+
+/* ---------- Hanging brand plaque — mirrors perpetual.com.my, shortens on scroll ---------- */
+.brand-plaque {
+  position: absolute; top: -40px; left: clamp(20px, 4.5vw, 44px); z-index: 65;
+  transition: top 300ms ease, padding 300ms ease;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  background: #fff; padding: 14px 14px 12px; width: 96px;
+  box-shadow: 0 10px 24px rgba(47, 58, 52, 0.16);
+  border-radius: 0 0 3px 3px; text-decoration: none;
+}
+.brand-plaque:hover { text-decoration: none; }
+.brand-plaque__zh {
+  font-family: var(--font-zh); font-weight: 600; font-size: 21px; line-height: 1.25;
+  letter-spacing: .1em; color: #58595b;
+  writing-mode: vertical-rl; text-orientation: upright;
+  max-height: 60px; overflow: hidden; opacity: 1;
+  transition: max-height 300ms ease, opacity 300ms ease, margin 300ms ease;
+}
+.plaque-emblem { width: 46px; height: 32px; overflow: hidden; position: relative; transition: transform 300ms ease; }
+.plaque-emblem img { position: absolute; width: 146px; height: auto; max-width: none; left: -5px; top: -34px; }
+.brand-plaque b {
+  font-family: var(--font-ui); font-weight: 800; font-size: 10.5px;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--pmp-bronze);
+}
+html.scrolled .brand-plaque__zh { max-height: 0; opacity: 0; margin: -4px 0; }
+html.scrolled .plaque-emblem { transform: scale(.82); }
+html.scrolled .brand-plaque { padding: 10px 12px 9px; }
+@media (max-width: 640px) {
+  .brand-plaque { width: 82px; padding: 11px 10px 10px; }
+  .brand-plaque__zh { font-size: 18px; max-height: 52px; }
+  .plaque-emblem { transform: scale(.9); transform-origin: center; }
+}
+
+/* ---------- Opening splash — exact choreography of perpetual.com.my
+     (rust+pattern base; park photo revealed through the growing logo-shape mask;
+      whole layer fades at 2s). js-gated, session-once, click-to-skip. ---------- */
+.splash { display: none; }
+html.js .splash {
+  display: block; position: fixed; inset: 0; z-index: 200;
+  animation: splashFadeout 1s ease 2s 1 normal forwards;
+}
+.splash__base {
+  position: absolute; inset: 0;
+  background-color: #8a3200;
+  background-image: url("https://www.perpetual.com.my/bg-pattern2.webp");
+  background-size: cover; background-position: 50% 50%;
+}
+.splash__reveal {
+  position: absolute; inset: 0; opacity: 0;
+  background-image: url("https://www.perpetual.com.my/bg-enter.webp");
+  background-size: cover; background-position: 50% 50%;
+  -webkit-mask: url("https://www.perpetual.com.my/perpetual-shape.svg") 50% 50% / 0px no-repeat;
+  mask: url("https://www.perpetual.com.my/perpetual-shape.svg") 50% 50% / 0px no-repeat;
+  animation: splashAni 3s ease 1s 1 normal forwards;
+}
+@media (max-width: 600px) {
+  .splash__reveal { background-image: url("https://www.perpetual.com.my/bg-enterM.webp"); }
+}
+@keyframes splashAni {
+  0% { -webkit-mask-size: 0px; mask-size: 0px; opacity: 0; }
+  10% { -webkit-mask-size: 0px; mask-size: 0px; opacity: 1; }
+  100% { -webkit-mask-size: 350%; mask-size: 350%; opacity: 1; }
+}
+@keyframes splashFadeout { 100% { opacity: 0; visibility: hidden; } }
+html.js .splash.done { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 400ms ease; }
+@media (prefers-reduced-motion: reduce) { html.js .splash { display: none; } }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -178,17 +245,20 @@ p { margin: 0 0 1em; }
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--pmp-line);
 }
-.site-header__inner { display: flex; align-items: center; gap: 26px; min-height: 78px; }
-.brand { display: flex; align-items: center; gap: 13px; margin-right: auto; }
+.site-header__inner { display: flex; align-items: center; gap: 26px; min-height: 78px; padding-left: calc(clamp(20px, 4.5vw, 44px) + 112px); }
+@media (max-width: 640px) { .site-header__inner { padding-left: calc(20px + 96px); } }
+html.scrolled .brand-plaque { top: 0; }
+/* brand lockup — mirrors the official logo: emblem, orange wordmark, grey characters */
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 .brand:hover { text-decoration: none; }
-.brand__mark {
-  width: 46px; height: 46px; border-radius: 50%;
-  background: #f7f1e7; border: 1px solid var(--pmp-line);
-  display: grid; place-items: center; padding: 6px; flex: none;
-}
-.brand__mark img { width: 100%; height: 100%; object-fit: contain; }
-.brand__name { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--pmp-forest-deep); line-height: 1.05; white-space: nowrap; }
-.brand__name small { display: block; font-family: var(--font-zh); font-size: 11.5px; font-weight: 500; letter-spacing: .42em; color: var(--pmp-bronze-dark); margin-top: 5px; }
+.brand__emblem { width: 40px; height: 40px; flex: none; object-fit: contain; }
+.brand__name { font-family: var(--font-ui); line-height: 1; white-space: nowrap; }
+.brand__name b { display: block; font-weight: 800; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--pmp-bronze); }
+.brand__name small { display: block; font-family: var(--font-zh); font-size: 11.5px; font-weight: 500; letter-spacing: .3em; color: #58595b; margin-top: 5px; }
+.site-footer .brand__name b { color: #f5b041; }
+.site-footer .brand__name small { color: rgba(246, 241, 232, 0.6); }
+.footer-logo { display: inline-block; background: var(--pmp-paper); border-radius: 4px; padding: 20px 24px 16px; margin-top: 18px; }
+.footer-logo img { display: block; width: 150px; height: auto; }
 
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav a {
@@ -490,7 +560,7 @@ table.pmp td:first-child { font-family: var(--font-display); font-weight: 500; f
 
 /* ---------- Floating WhatsApp ---------- */
 .float-wa {
-  position: fixed; right: 20px; bottom: 20px; z-index: 70;
+  position: fixed; right: 20px; bottom: max(20px, env(safe-area-inset-bottom, 20px)); z-index: 70;
   display: inline-flex; align-items: center; gap: 10px;
   background: var(--pmp-forest-deep); color: #fff; font-size: 13.5px; font-weight: 700;
   padding: 13px 20px; border-radius: var(--radius-pill);

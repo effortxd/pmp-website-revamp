@@ -94,7 +94,7 @@ head = head.replace("</head>", '''<style>
   .filters { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
   .filters fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .filters legend { float: left; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pmp-ink-muted); margin-right: 10px; padding: 9px 0; }
-  .fbtn { font: inherit; font-size: 13px; font-weight: 600; color: var(--pmp-ink); background: var(--pmp-paper); border: 1px solid var(--pmp-line); border-radius: 999px; padding: 8px 16px; min-height: 38px; cursor: pointer; }
+  .fbtn { font: inherit; font-size: 13px; font-weight: 600; color: var(--pmp-ink); background: var(--pmp-paper); border: 1px solid var(--pmp-line); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
   .fbtn:hover { border-color: var(--pmp-bronze); color: var(--pmp-bronze-dark); }
   .fbtn[aria-pressed="true"] { background: var(--pmp-forest); border-color: var(--pmp-forest); color: #fff; }
   .fcount { font-size: 13.5px; color: var(--pmp-ink-muted); margin-left: auto; }

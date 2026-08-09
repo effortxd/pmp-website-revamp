@@ -7,6 +7,8 @@
   var nav = document.querySelector(".nav");
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
+      var header = document.querySelector(".site-header");
+      if (header) nav.style.top = header.getBoundingClientRect().bottom + "px";
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
@@ -75,14 +77,30 @@
     });
   });
 
-  /* Floating WhatsApp appears after first scroll */
+  /* Scroll state: floating WhatsApp + shrinking brand plaque */
   var wa = document.querySelector(".float-wa");
-  if (wa) {
-    var onScroll = function () {
+  var onScroll = function () {
+    if (wa) {
       if (window.scrollY > 420) wa.classList.add("show");
       else wa.classList.remove("show");
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    }
+    document.documentElement.classList.toggle("scrolled", window.scrollY > 60);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* Opening splash — once per session, skippable, never under reduced motion */
+  var splash = document.getElementById("splash");
+  if (splash) {
+    var seen = false;
+    try { seen = !!sessionStorage.getItem("pmpSplash"); } catch (e) {}
+    if (seen || reduced) {
+      splash.remove();
+    } else {
+      try { sessionStorage.setItem("pmpSplash", "1"); } catch (e) {}
+      var dismiss = function () { splash.classList.add("done"); };
+      setTimeout(dismiss, 3150);
+      splash.addEventListener("click", dismiss);
+    }
   }
 })();
