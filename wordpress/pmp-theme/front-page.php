@@ -56,7 +56,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
       <div class="stats" style="margin-top:clamp(44px,6vw,72px)">
         <div class="stat reveal"><div class="stat__num">1994</div><p><?php esc_html_e( "Our flagship Kulai park opens — the first memorial park in Malaysia's south.", 'pmp' ); ?></p></div>
         <div class="stat reveal" data-delay="60"><div class="stat__num">160<small>acres</small></div><p><?php esc_html_e( 'Of landscaped parkland across Kulai, Ulu Choh and Ipoh.', 'pmp' ); ?></p></div>
-        <div class="stat reveal" data-delay="120"><div class="stat__num">60,000<small>+</small></div><p><?php esc_html_e( 'Niches and burial plots cared for daily by our grounds and temple teams.', 'pmp' ); ?></p></div>
+        <div class="stat reveal" data-delay="120"><div class="stat__num">60,000<small>+</small></div><p><?php esc_html_e( 'Niches and burial plots of capacity across our three memorial parks.', 'pmp' ); ?></p></div>
         <div class="stat reveal" data-delay="180"><div class="stat__num">Freehold</div><p><?php esc_html_e( 'Our flagship Kulai park rests on 100 freehold acres — foundations that last.', 'pmp' ); ?></p></div>
       </div>
     </div>
@@ -76,7 +76,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
           <div class="card__body">
             <div style="margin-bottom:12px"><span class="pill"><?php esc_html_e( 'Flagship · Kulai', 'pmp' ); ?></span></div>
             <h3>HDL · Heng Ding Lou <span class="zh">恒定楼</span></h3>
-            <p><?php esc_html_e( 'The five-star columbarium — 55,000 square feet of daylight, greenery and quiet craftsmanship, with every niche at eye level. A first for Malaysia.', 'pmp' ); ?></p>
+            <p><?php esc_html_e( 'The five-star columbarium — 55,000 square feet of daylight, greenery and quiet craftsmanship, with every niche at eye level — believed to be a first for Malaysia.', 'pmp' ); ?></p>
             <span class="card__link"><?php esc_html_e( 'Discover HDL', 'pmp' ); ?></span>
           </div>
         </a>
@@ -93,7 +93,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
             <figure><img src="https://cms.perpetual.com.my/assets/images/product/_card800X560/16079/ningxiangge-05.webp" alt="<?php esc_attr_e( 'Ning Xiang Ge urn compartment hall in Ipoh', 'pmp' ); ?>" loading="lazy"></figure>
             <div class="card__body">
               <h3>Urn Compartments <span class="zh">骨灰位</span></h3>
-              <p><?php esc_html_e( 'Serene halls and ancestral tablets across all three parks.', 'pmp' ); ?></p>
+              <p><?php esc_html_e( 'Serene halls across all three parks, and ancestral tablets 神主牌 at Ulu Choh’s Wan Fu Dian 万富殿.', 'pmp' ); ?></p>
               <span class="card__link"><?php esc_html_e( 'Explore compartments', 'pmp' ); ?></span>
             </div>
           </a>
@@ -112,7 +112,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
           <ul class="checklist">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong><?php esc_html_e( 'A freehold flagship', 'pmp' ); ?></strong> — <?php esc_html_e( 'Kulai has rested on 100 freehold acres since 1994, and every park is maintained in perpetuity.', 'pmp' ); ?></span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong><?php esc_html_e( 'Feng shui–guided grounds', 'pmp' ); ?></strong> — <?php esc_html_e( 'parks planned with classical principles of mountain, water and orientation.', 'pmp' ); ?></span></li>
-            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong><?php esc_html_e( 'Care included, always', 'pmp' ); ?></strong> — <?php esc_html_e( 'daily cleaning, landscaping and upkeep of gardens, halls and temples come with every plot and niche.', 'pmp' ); ?></span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong><?php esc_html_e( 'Care included, always', 'pmp' ); ?></strong> — <?php esc_html_e( 'regular cleaning, landscaping and upkeep of gardens, halls and temples come with every plot and niche.', 'pmp' ); ?></span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong><?php esc_html_e( 'Gentle pre-planning', 'pmp' ); ?></strong> — <?php esc_html_e( 'unhurried guidance, with instalment plans at 0% interest over up to five years.', 'pmp' ); ?></span></li>
           </ul>
           <a class="tlink" href="<?php echo esc_url( home_url( '/perpetual-care/' ) ); ?>"><?php esc_html_e( 'Our promises in full', 'pmp' ); ?></a>
@@ -175,7 +175,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
           <a class="btn btn--ghost-light" style="margin-top:12px" href="<?php echo esc_url( home_url( '/perpetual-care/' ) ); ?>"><?php esc_html_e( 'About our giving back', 'pmp' ); ?></a>
         </div>
         <figure class="pullquote reveal" data-delay="100" style="text-align:left;margin:0">
-          <blockquote style="font-size:clamp(22px,2.6vw,34px);color:#f6f1e8">"A memorial park should care for the living as faithfully as it honours the departed."
+          <blockquote style="font-size:clamp(22px,2.6vw,34px);color:#f6f1e8">"我们接受，我们给予。 We Give What We Take."
             <span class="zh" style="letter-spacing:.3em">我们接受，我们给予</span>
           </blockquote>
           <figcaption style="color:rgba(246,241,232,.55)"><?php esc_html_e( 'The Perpetual Care programme · since 2010', 'pmp' ); ?></figcaption>
@@ -190,7 +190,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
       <div class="chapter reveal"><b>06</b><span>万富传承</span></div>
       <div class="section-head reveal">
         <h2>Keeping traditions alive <span class="zh">让传统文化『活起来』</span></h2>
-        <p><?php esc_html_e( 'From Qingming to funeral rites, our writers and photographers document the customs that give remembrance its meaning — every guide in both English and 中文.', 'pmp' ); ?></p>
+        <p><?php esc_html_e( 'From Qingming to funeral rites, our writers and photographers document the customs that give remembrance its meaning — written first in 中文, with English editions for many of the guides.', 'pmp' ); ?></p>
       </div>
       <div class="grid grid--3">
         <a class="panel card reveal" href="<?php echo esc_url( home_url( '/traditions/' ) ); ?>">

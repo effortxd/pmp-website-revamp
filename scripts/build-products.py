@@ -21,14 +21,38 @@ CAT_LABEL = {"urn-compartment": "Urn compartment", "landed-plot": "Landed plot",
 NUM = {"kulai": "壹", "ulu-choh": "贰", "ipoh": "叁"}
 
 
+# A published price is always a STARTING price, so every figure must carry the
+# "From" qualifier — the source CMS emits it unconditionally. A zero amount is
+# how the CMS stores "no price for this tier"; it must never print as RM 0.00.
+PRICE_ROWS = (("Immediate use", "price_immediate"),
+              ("Pre-planning", "price_preplan"),
+              ("Instalment", "price_instalment"))
+ZERO_PRICE = re.compile(r"^(?:From\s+)?RM\s*0+(?:[.,]0+)?$", re.IGNORECASE)
+FROM_PREFIX = re.compile(r"^(?:From\s+)+", re.IGNORECASE)
+
+
+def fmt_price(raw):
+    """Return display text for one price field.
+
+    None  -> field is null/empty, the tier is not published, omit the row.
+    "N/A" -> field holds a zero amount, i.e. no price exists for this tier.
+    else  -> the figure carrying exactly one "From " qualifier.
+    """
+    value = (raw or "").strip()
+    if not value:
+        return None
+    if ZERO_PRICE.match(value):
+        return "N/A"
+    return "From " + FROM_PREFIX.sub("", value)
+
+
 def price_block(p):
     rows = []
-    if p.get("price_immediate"):
-        rows.append(f'<div class="pr"><span>Immediate use</span><b>{html.escape(p["price_immediate"])}</b></div>')
-    if p.get("price_preplan"):
-        rows.append(f'<div class="pr"><span>Pre-planning</span><b>{html.escape(p["price_preplan"])}</b></div>')
-    if p.get("price_instalment"):
-        rows.append(f'<div class="pr"><span>Instalment</span><b>{html.escape(p["price_instalment"])}</b></div>')
+    for label, key in PRICE_ROWS:
+        value = fmt_price(p.get(key))
+        if value is None:
+            continue
+        rows.append(f'<div class="pr"><span>{label}</span><b>{html.escape(value)}</b></div>')
     if not rows:
         rows.append('<div class="pr"><span>Pricing</span><b>Ask a consultant</b></div>')
     return "\n            ".join(rows)
@@ -78,11 +102,37 @@ foot = m_foot.group(1)
 head = head.replace('<a href="products.html">All Products &amp; Pricing</a>',
                     '<a href="products.html" aria-current="page">All Products &amp; Pricing</a>')
 head = head.replace('<a href="zh/index.html" lang="zh">中文</a>', '<a href="zh/products.html" lang="zh">中文</a>')
-head = re.sub(r"(?s)<title>.*?</title>",
-              "<title>All Products &amp; Pricing 万富产品 | Perpetual Memorial Park 万富山庄</title>", head)
+
+# The shell is index.html, so every page-identifying tag it carries is index's
+# and must be retargeted to products.html — otherwise each rebuild silently
+# republishes this page under the homepage's title, canonical and hreflang set.
+BASE = "https://effortxd.github.io/pmp-website-revamp"
+PAGE_TITLE = "All Products &amp; Pricing 万富产品 | Perpetual Memorial Park 万富山庄"
+PAGE_DESC = ("Every resting place at Perpetual Memorial Park with transparent published pricing — "
+             f"{len(products)} landed burial plots, urn compartments and ancestral tablets "
+             "across Kulai, Ulu Choh and Ipoh.")
+
+head = re.sub(r"(?s)<title>.*?</title>", f"<title>{PAGE_TITLE}</title>", head)
 head = re.sub(r'<meta name="description" content="[^"]*">',
-              '<meta name="description" content="Every resting place at Perpetual Memorial Park with transparent published pricing — '
-              f'{len(products)} landed burial plots, urn compartments and ancestral tablets across Kulai, Ulu Choh and Ipoh.">', head)
+              f'<meta name="description" content="{PAGE_DESC}">', head)
+head = re.sub(r'<meta property="og:title" content="[^"]*">',
+              f'<meta property="og:title" content="{PAGE_TITLE}">', head)
+head = re.sub(r'<meta property="og:description" content="[^"]*">',
+              f'<meta property="og:description" content="{PAGE_DESC}">', head)
+head = re.sub(r'<meta property="og:url" content="[^"]*">',
+              f'<meta property="og:url" content="{BASE}/products.html">', head)
+head = re.sub(r'<link rel="canonical" href="[^"]*">',
+              f'<link rel="canonical" href="{BASE}/products.html">', head)
+head = re.sub(r'<link rel="alternate" hreflang="en" href="[^"]*">',
+              f'<link rel="alternate" hreflang="en" href="{BASE}/products.html">', head)
+head = re.sub(r'<link rel="alternate" hreflang="zh-Hans" href="[^"]*">',
+              f'<link rel="alternate" hreflang="zh-Hans" href="{BASE}/zh/products.html">', head)
+head = re.sub(r'<link rel="alternate" hreflang="x-default" href="[^"]*">',
+              f'<link rel="alternate" hreflang="x-default" href="{BASE}/products.html">', head)
+
+# Homepage-only markup that must not be duplicated onto this page.
+head = re.sub(r'(?s)<script type="application/ld\+json">.*?</script>\n', "", head)
+head = re.sub(r'(?s)<div class="splash" id="splash".*?\n</div>\n\n', "", head)
 head = head.replace("</head>", '''<style>
   .prod-grid { align-items: stretch; }
   .prod__meta { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pmp-ink-muted); margin: 0 0 8px; }
@@ -147,7 +197,7 @@ hero = '''  <section class="hero hero--page">
 
 note = '''  <section class="section" style="padding:34px 0 0">
     <div class="container">
-      <p class="muted" style="max-width:70ch;font-size:14px">Prices are as published by Perpetual Memorial Park and shown as "from" figures — final pricing depends on zone, level and position. Please confirm current pricing and availability with a care consultant. 恕不另行通知，价格如有更改。</p>
+      <p class="muted" style="max-width:70ch;font-size:14px">Prices are as published by Perpetual Memorial Park and shown as "from" figures — final pricing depends on zone, level and position. Please confirm current pricing and availability with a care consultant. 价格如有更改，恕不另行通知。</p>
     </div>
   </section>'''
 

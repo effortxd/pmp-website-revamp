@@ -14,7 +14,7 @@ brand's own product language, e.g. HDL "five-star concept").
 - HQ: 3-5, Level 3, KPMG Tower, 8 First Avenue, Bandar Utama, 47800 Petaling Jaya, Selangor.
 - Sales offices: JB — D-1-8 & D-3-8, Pusat Komersial Bayu Tasek, Persiaran Southkey 1, Kota Southkey, 80150 Johor Bahru (near Mid Valley Southkey). Ipoh — 61, Jalan Masjid, Taman Jubilee, 30300 Ipoh, Perak.
 - Park addresses + maps: Kulai — Lot 785, Jalan Kota Tinggi (6km), 81000 Kulai, Johor (maps.app.goo.gl/3x9ryXk7WvosCjr1A / waze.com/ul/hw239wpjbr). Ulu Choh — Lot 788, GN4726, Mukim Jeram Batu, 81500 Pontian, Johor (maps.app.goo.gl/xVh6zptr4fW5XVTNA / waze.com/ul/hw238s3bwr). Ipoh — Lot 24139 & 14547, Jalan Tanjung Rambutan, Bt. 10, 31250 Tanjung Rambutan, Perak (maps.app.goo.gl/pboZy6dDQAoWBEYBA / waze.com/ul/hw0zfwh8t2).
-- Purchase modes (3-tier, core model): Immediate Use · Pre-planning upfront (discounted) · Pre-planning instalments (0% interest, up to 5 years, plans from ~RM76/month).
+- Purchase modes (3-tier, core model): Immediate Use · Pre-planning upfront (discounted) · Pre-planning instalments (0% interest, up to 5 years). Monthly instalment pricing is NOT published — live product pages render "Pre-planning (Instalment): N/A". Do not publish a monthly figure without a written figure from the sales team, labelled "as at &lt;date&gt;".
 - Wheelchair-accessible parks (ramps, paved paths). All-faith friendly: Buddhist, Taoist, non-religious services.
 - Services beyond products: cremation, funeral parlour rental, proxy ancestral worship 代拜 for families abroad, one-stop funeral services (body collection through burial).
 
@@ -45,7 +45,7 @@ brand's own product language, e.g. HDL "five-star concept").
 - 82 SKUs across 3 parks; single, double, family niches + ancestral tablets 神主牌.
 - From-prices published: Ipoh from RM5,304 (Ning Xiang Ge 宁祥阁), Ulu Choh from RM5,888, Kulai from RM8,888; ranges to ~RM38,605. FAQ says "prices start from RM2,800" (promo/entry niches).
 - Named halls — Ipoh: Ning Xiang Ge 宁祥阁, Yin Zang Ge 银藏阁 (new), Pu Ti Ge 菩提阁, Centre Court. Ulu Choh: Wan Fu Dian 万富殿 (air-conditioned, ancestral tablets RM6,888), Zhu An Ge 竹安阁, Yong An Ge 永安阁, Ji Le Ge 极乐阁, floral-themed Zone AAA. Kulai: HDL Heng Ding Lou 恒定楼, Temple of Qian Long 乾隆阁, Garden Urn Compartments (Sec B/F/II), Huai Si Yuan 怀思园, Si Qin Yuan 思亲园, pre-launch Jing Hui Xuan 静慧轩.
-- 3-tier pricing model applies (immediate/pre-plan upfront/instalment from ~RM76/mo).
+- 3-tier pricing model applies (immediate / pre-plan upfront / instalment at 0% interest up to 5 years). No monthly instalment figure is published — live pages show N/A.
 - Niches transferable across generations; proxy worship service available.
 - Eye-level placement, ventilation/daylight themes; air-conditioned options at Wan Fu Dian.
 

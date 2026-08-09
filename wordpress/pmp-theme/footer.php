@@ -71,7 +71,7 @@ $pmp_wa_url     = pmp_wa_link( 'Hello! I would like to learn more about Perpetua
           </li>
           <li>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span><?php esc_html_e( 'Kulai · Ulu Choh · Ipoh · Petaling Jaya', 'pmp' ); ?><br><?php esc_html_e( 'Open 9am–5pm, every day', 'pmp' ); ?></span>
+            <span><?php esc_html_e( 'Parks: Kulai · Ulu Choh · Ipoh — open 9am–5pm, every day', 'pmp' ); ?><br><?php esc_html_e( 'Head office: Petaling Jaya', 'pmp' ); ?></span>
           </li>
         </ul>
         <a class="btn btn--primary btn--small" style="margin-top:20px" href="<?php echo esc_url( $pmp_wa_url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Chat with a care consultant', 'pmp' ); ?></a>
