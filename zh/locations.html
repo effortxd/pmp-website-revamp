@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="../assets/css/main.css?v=4">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pmpSplash'))document.documentElement.classList.add('splash-seen');else sessionStorage.setItem('pmpSplash','1')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/main.css?v=5">
 <style>
   /* locations.html — page-specific layout tweaks */
   #kulai, #ulu-choh, #ipoh { scroll-margin-top: 92px; }
@@ -44,9 +44,8 @@
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="index.html" aria-label="Perpetual Memorial Park home">
-      <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-      <span class="brand__name">Perpetual Memorial Park <small>万富山庄</small></span>
+    <a class="brand-plaque" href="index.html" aria-label="万富山庄首页">
+      <img src="https://www.perpetual.com.my/perpetual.svg" alt="" width="66" height="91">
     </a>
 
     <nav class="nav" id="nav" aria-label="Main">
@@ -112,7 +111,7 @@
         <div class="reveal" data-delay="80">
           <span class="eyebrow">旗舰山庄 · 1994年创立 · 占地100英亩 · 永久地契</span>
           <h2>古来万富山庄</h2>
-          <p>柔佛古来万富山庄创立于1994年，是马来西亚南部首座墓园 — 占地100英亩的永久地契之合法风景墓园，坐落于哥打丁宜路（Jalan Kota Tinggi）旁，景致怡人，园林与骨灰阁相映成趣，更是万富高级骨灰殿的所在地，让先人入土为安，福荫子孙，福禄祯祥。</p>
+          <p>柔佛古来万富山庄创立于1994年，是马来西亚南部首座纪念墓园 — 占地100英亩、拥有永久地契的合法风景墓园，坐落于哥打丁宜路（Jalan Kota Tinggi）旁，景致怡人，园林与骨灰阁相映成趣，更是万富高级骨灰殿的所在地，让先人入土为安，福荫子孙，福禄祯祥。</p>
           <ul class="checklist">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>土葬福地</strong>坐落于依风水布局的园林之间。</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>骨灰位</strong>安奉于清幽庄严的骨灰阁内。</span></li>
@@ -205,7 +204,7 @@
         <div class="reveal" data-delay="80">
           <span class="eyebrow">山峦环抱 · 2014年创立 · 占地50英亩</span>
           <h2>怡保万富山庄</h2>
-          <p>怡保万富山庄于2014年首次推出，坐落于 Tanjung Rambutan 宁静的山峦之间，占地50英亩，约有4,000幅土葬福地和16,900个骨灰位 — 包括全新的观好园园区。</p>
+          <p>怡保万富山庄于2014年开园，坐落于 Tanjung Rambutan 宁静的山峦之间，占地50英亩，约有4,000幅土葬福地和16,900个骨灰位 — 包括全新的观好园园区。</p>
           <ul class="checklist">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>约4,000幅土葬福地</strong>，分布于景致怡人的园林区。</span></li>
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>16,900个骨灰位</strong>，安奉于庄严骨灰阁中。</span></li>
@@ -300,13 +299,14 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p class="footer-word">让每一份传承，被永久铭记<span class="zh">代代相传</span></p>
+    <p class="footer-word">让每一份传承，被永久铭记<span class="zh">代代相传 · 万富山庄</span></p>
     <div class="footer-main">
       <div class="footer-brand">
-        <a class="brand" href="index.html" aria-label="Perpetual Memorial Park home">
-          <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-          <span class="brand__name" style="color:#fff">Perpetual Memorial Park <small style="color:#f5b041">万富山庄</small></span>
+        <a class="brand" href="index.html" aria-label="万富山庄首页">
+          <img class="brand__emblem" src="https://www.perpetual.com.my/favicon.ico" alt="" width="40" height="40">
+          <span class="brand__name"><b>Perpetual</b><small>万富山庄 · Memorial Park</small></span>
         </a>
+        <div class="footer-logo"><img src="https://www.perpetual.com.my/perpetual.svg" alt="Perpetual Memorial Park 萬富 logo" loading="lazy"></div>
         <p>自1994年起，陪伴代代家庭 — 古来、乌鲁槽与怡保三座清幽山庄，永续悉心照料。</p>
         <div class="footer-social">
           <a href="https://www.facebook.com/PerpetualMemorialParkBerhad" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.87.24-1.46 1.49-1.46h1.4V5.03c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.09H7.7v3h2.45v7h3.35Z"/></svg></a>
@@ -369,6 +369,6 @@
   <span>联系关怀顾问</span>
 </a>
 
-<script src="../assets/js/main.js?v=4"></script>
+<script src="../assets/js/main.js?v=5"></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="../assets/css/main.css?v=4">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pmpSplash'))document.documentElement.classList.add('splash-seen');else sessionStorage.setItem('pmpSplash','1')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/main.css?v=5">
 </head>
 <body>
 
@@ -31,9 +31,8 @@
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="index.html" aria-label="万富山庄首页">
-      <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-      <span class="brand__name">Perpetual Memorial Park <small>万富山庄</small></span>
+    <a class="brand-plaque" href="index.html" aria-label="万富山庄首页">
+      <img src="https://www.perpetual.com.my/perpetual.svg" alt="" width="66" height="91">
     </a>
 
     <nav class="nav" id="nav" aria-label="主导航">
@@ -93,7 +92,7 @@
     <div class="container">
       <div class="stats">
         <div class="stat reveal"><div class="stat__num">2010</div><p>Perpetual Care 成立之年 — 万富山庄旗下的慈善公益部门，自此不曾间断。</p></div>
-        <div class="stat reveal" data-delay="60"><div class="stat__num">实物捐赠</div><p>每一份捐赠都以物资与服务送达，从不涉及现金 — 让帮助恰恰是最需要的东西。</p></div>
+        <div class="stat reveal" data-delay="60"><div class="stat__num">实物捐赠</div><p>每一份捐赠都以物资与服务送达，从不涉及现金 — 确保送达的，正是对方最需要的东西。</p></div>
         <div class="stat reveal" data-delay="120"><div class="stat__num">20<small>个骨灰位</small></div><p>每年于 HDL · 恒定楼 捐出，让原本无处安息的先人，也有安身的归宿。</p></div>
         <div class="stat reveal" data-delay="180"><div class="stat__num">3<small>座园区</small></div><p>古来、乌鲁槽与怡保周边的社区，是我们最先照顾的邻里。</p></div>
       </div>
@@ -159,7 +158,7 @@
         <div class="split__media reveal"><img src="https://cms.perpetual.com.my/assets/images/product/plot-img2.jpg" alt="万富山庄绿意怡人的纪念花园 — 公益告别仪式在此举行，与每一场告别同样用心" loading="lazy"></div>
         <div class="reveal" data-delay="80">
           <span class="eyebrow">让每个人都有尊严地告别</span>
-          <h2>不让任何人被遗忘地离开</h2>
+          <h2>让每一场告别都有人相送</h2>
           <p>有些人走到生命的尽头时，身边没有亲人，也没有积蓄。Perpetual Care 确保他们同样得到妥善的送别 — 与我们给予每一个家庭的尊严，一样不少。</p>
           <ul class="checklist">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>免费或补贴的殡葬服务</strong> — 为真正有需要的家庭提供火化、骨灰瓮与殡仪服务。</span></li>
@@ -213,13 +212,14 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p class="footer-word">让每一份传承，被永久铭记。<span class="zh">代代相传</span></p>
+    <p class="footer-word">让每一份传承，被永久铭记<span class="zh">代代相传 · 万富山庄</span></p>
     <div class="footer-main">
       <div class="footer-brand">
         <a class="brand" href="index.html" aria-label="万富山庄首页">
-          <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-          <span class="brand__name" style="color:#fff">Perpetual Memorial Park <small style="color:#f5b041">万富山庄</small></span>
+          <img class="brand__emblem" src="https://www.perpetual.com.my/favicon.ico" alt="" width="40" height="40">
+          <span class="brand__name"><b>Perpetual</b><small>万富山庄 · Memorial Park</small></span>
         </a>
+        <div class="footer-logo"><img src="https://www.perpetual.com.my/perpetual.svg" alt="Perpetual Memorial Park 萬富 logo" loading="lazy"></div>
         <p>自1994年起，用心守护每个家庭的世代传承 — 古来、乌鲁槽与怡保三座清幽的纪念园区，永久悉心照料。</p>
         <div class="footer-social">
           <a href="https://www.facebook.com/PerpetualMemorialParkBerhad" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.87.24-1.46 1.49-1.46h1.4V5.03c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.09H7.7v3h2.45v7h3.35Z"/></svg></a>
@@ -282,6 +282,6 @@
   <span>联系关怀顾问</span>
 </a>
 
-<script src="../assets/js/main.js?v=4"></script>
+<script src="../assets/js/main.js?v=5"></script>
 </body>
 </html>

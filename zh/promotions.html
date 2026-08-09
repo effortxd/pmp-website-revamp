@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="../assets/css/main.css?v=4">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pmpSplash'))document.documentElement.classList.add('splash-seen');else sessionStorage.setItem('pmpSplash','1')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/main.css?v=5">
 <style>
   /* Page-specific tweaks: calm promo cards with aligned CTAs */
   .promo-card .card__body > p { margin-bottom: 0; }
@@ -42,9 +42,8 @@
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="index.html" aria-label="万富山庄首页">
-      <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-      <span class="brand__name">万富山庄 <small>Perpetual Memorial Park</small></span>
+    <a class="brand-plaque" href="index.html" aria-label="万富山庄首页">
+      <img src="https://www.perpetual.com.my/perpetual.svg" alt="" width="66" height="91">
     </a>
 
     <nav class="nav" id="nav" aria-label="Main">
@@ -160,7 +159,7 @@
           <figure><img src="https://cms.perpetual.com.my/assets/images/product/_card800X560/11078/Kulai-Landed-Port-10E-Single-Package-Land.webp" alt="古来万富山庄花园墓区的单人土葬福地" loading="lazy"></figure>
           <div class="card__body">
             <div><span class="pill" style="margin-bottom:12px">柔佛古来</span></div>
-            <h3>风水福地——限时15%优惠</h3>
+            <h3>风水福地——15%折扣优惠</h3>
             <p>占地100英亩的旗舰山庄，依风水布局的福地现享15%折扣——各花园墓区备有单人、双人与家族福地，福荫子孙。</p>
             <p class="promo-tnc">优惠受条款与条件约束——最新详情请咨询关怀顾问。</p>
             <a class="btn btn--secondary btn--small" href="https://wa.me/60182868889?text=%E6%82%A8%E5%A5%BD%EF%BC%81%E6%88%91%E6%83%B3%E8%AF%A2%E9%97%AE%E5%8F%A4%E6%9D%A5%E5%B1%B1%E5%BA%84%E7%9A%84%E9%A3%8E%E6%B0%B4%E7%A6%8F%E5%9C%B0%E4%BC%98%E6%83%A0%E3%80%82" target="_blank" rel="noopener">
@@ -228,13 +227,14 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p class="footer-word">让每一份传承，被永久铭记<span class="zh">Every legacy, remembered.</span></p>
+    <p class="footer-word">让每一份传承，被永久铭记<span class="zh">代代相传 · 万富山庄</span></p>
     <div class="footer-main">
       <div class="footer-brand">
         <a class="brand" href="index.html" aria-label="万富山庄首页">
-          <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-          <span class="brand__name" style="color:#fff">万富山庄 <small style="color:#f5b041">Perpetual Memorial Park</small></span>
+          <img class="brand__emblem" src="https://www.perpetual.com.my/favicon.ico" alt="" width="40" height="40">
+          <span class="brand__name"><b>Perpetual</b><small>万富山庄 · Memorial Park</small></span>
         </a>
+        <div class="footer-logo"><img src="https://www.perpetual.com.my/perpetual.svg" alt="Perpetual Memorial Park 萬富 logo" loading="lazy"></div>
         <p>自1994年起，世代守护每一个家庭——古来、乌鲁槽与怡保三座清幽山庄，永久悉心护理，福泽绵延。</p>
         <div class="footer-social">
           <a href="https://www.facebook.com/PerpetualMemorialParkBerhad" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.87.24-1.46 1.49-1.46h1.4V5.03c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.09H7.7v3h2.45v7h3.35Z"/></svg></a>
@@ -297,6 +297,6 @@
   <span>联系关怀顾问</span>
 </a>
 
-<script src="../assets/js/main.js?v=4"></script>
+<script src="../assets/js/main.js?v=5"></script>
 </body>
 </html>

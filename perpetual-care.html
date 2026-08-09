@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="assets/css/main.css?v=4">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pmpSplash'))document.documentElement.classList.add('splash-seen');else sessionStorage.setItem('pmpSplash','1')}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/main.css?v=5">
 </head>
 <body>
 
@@ -38,9 +38,7 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="brand-plaque" href="index.html" aria-label="Perpetual Memorial Park 万富山庄 home">
-      <span class="brand-plaque__zh" aria-hidden="true">萬富</span>
-      <span class="plaque-emblem" aria-hidden="true"><img src="https://www.perpetual.com.my/perpetual.svg" alt=""></span>
-      <b>Perpetual</b>
+      <img src="https://www.perpetual.com.my/perpetual.svg" alt="" width="66" height="91">
     </a>
 
     <nav class="nav" id="nav" aria-label="Main">
@@ -290,6 +288,6 @@
   <span>Chat with a care consultant</span>
 </a>
 
-<script src="assets/js/main.js?v=4"></script>
+<script src="assets/js/main.js?v=5"></script>
 </body>
 </html>

@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>关于我们 | 万富山庄 Perpetual Memorial Park</title>
-<meta name="description" content="万富山庄的品牌故事——从1994年马来西亚南部首座墓园，到今日柔佛首屈一指的综合殡葬服务品牌；以热忱、真我、永恒为信念，让每一份传承，被永久铭记。">
+<meta name="description" content="万富山庄的品牌故事——从1994年马来西亚南部首座纪念墓园，到今日柔佛首屈一指的综合殡葬服务品牌；以热忱、真我、永恒为信念，让每一份传承，被永久铭记。">
 <link rel="icon" href="https://www.perpetual.com.my/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet">
-<script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="../assets/css/main.css?v=4">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pmpSplash'))document.documentElement.classList.add('splash-seen');else sessionStorage.setItem('pmpSplash','1')}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/main.css?v=5">
 <style>
   /* Page-specific layout tweaks (about.html only) */
   .story-split { align-items: flex-start; }
@@ -37,9 +37,8 @@
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand" href="index.html" aria-label="万富山庄首页">
-      <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-      <span class="brand__name">Perpetual Memorial Park <small>万富山庄</small></span>
+    <a class="brand-plaque" href="index.html" aria-label="万富山庄首页">
+      <img src="https://www.perpetual.com.my/perpetual.svg" alt="" width="66" height="91">
     </a>
 
     <nav class="nav" id="nav" aria-label="主导航">
@@ -115,9 +114,9 @@
   <!-- ============ OUR STORY TIMELINE ============ -->
   <section class="section">
     <div class="container">
-      <div class="chapter reveal"><b>01</b><span>三十春秋</span></div>
+      <div class="chapter reveal"><b>01</b><span>三十余载</span></div>
       <div class="section-head reveal">
-        <h2>三十载春秋，娓娓道来</h2>
+        <h2>三十余载，娓娓道来</h2>
         <p>我们开设的每一座山庄，都始于同一个心愿——家人们盼望一处宁静的福地，在岁月流转中始终有人悉心守护。</p>
       </div>
       <div class="split story-split">
@@ -125,7 +124,7 @@
           <li>
             <div class="timeline__year">1994</div>
             <h3>古来——一切的起点</h3>
-            <p>占地100英亩的永久地契旗舰山庄于柔佛古来开园，是马来西亚南部首座墓园——景致怡人，福荫子孙。</p>
+            <p>占地100英亩的永久地契旗舰山庄于柔佛古来开园，是马来西亚南部首座纪念墓园——景致怡人，福荫子孙。</p>
           </li>
           <li>
             <div class="timeline__year">2010</div>
@@ -186,7 +185,7 @@
     <div class="container">
       <div class="chapter reveal"><b>03</b><span>今日万富</span></div>
       <div class="section-head reveal">
-        <h2>三十年的守护，走到今天</h2>
+        <h2>三十余年的守护，走到今天</h2>
       </div>
       <div class="stats">
         <div class="stat reveal"><div class="stat__num">3<small>座山庄</small></div><p>古来、乌鲁槽与怡保的宁静福地——每日开放，无需预约。</p></div>
@@ -248,13 +247,14 @@
 
 <footer class="site-footer">
   <div class="container">
-    <p class="footer-word">让每一份传承，被永久铭记<span class="zh">Every legacy, remembered.</span></p>
+    <p class="footer-word">让每一份传承，被永久铭记<span class="zh">代代相传 · 万富山庄</span></p>
     <div class="footer-main">
       <div class="footer-brand">
         <a class="brand" href="index.html" aria-label="万富山庄首页">
-          <span class="brand__mark"><img src="https://www.perpetual.com.my/favicon.ico" alt="" width="46" height="46"></span>
-          <span class="brand__name" style="color:#fff">Perpetual Memorial Park <small style="color:#f5b041">万富山庄</small></span>
+          <img class="brand__emblem" src="https://www.perpetual.com.my/favicon.ico" alt="" width="40" height="40">
+          <span class="brand__name"><b>Perpetual</b><small>万富山庄 · Memorial Park</small></span>
         </a>
+        <div class="footer-logo"><img src="https://www.perpetual.com.my/perpetual.svg" alt="Perpetual Memorial Park 萬富 logo" loading="lazy"></div>
         <p>自1994年起，世代守护每一个家庭——古来、乌鲁槽与怡保三座宁静山庄，永续用心照料。</p>
         <div class="footer-social">
           <a href="https://www.facebook.com/PerpetualMemorialParkBerhad" target="_blank" rel="noopener" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.87.24-1.46 1.49-1.46h1.4V5.03c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.09H7.7v3h2.45v7h3.35Z"/></svg></a>
@@ -317,6 +317,6 @@
   <span>联系关怀顾问</span>
 </a>
 
-<script src="../assets/js/main.js?v=4"></script>
+<script src="../assets/js/main.js?v=5"></script>
 </body>
 </html>
