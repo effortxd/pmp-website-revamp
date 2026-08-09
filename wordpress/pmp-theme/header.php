@@ -161,16 +161,14 @@ $pmp_wa_url  = pmp_wa_link( 'Hello! I would like to learn more about Perpetual M
     <span class="topbar__spacer"></span>
     <nav class="lang" aria-label="<?php esc_attr_e( 'Language', 'pmp' ); ?>">
       <span aria-current="true"><?php esc_html_e( 'EN', 'pmp' ); ?></span>
-      <a href="#" lang="zh">中文</a>
+      <a href="<?php echo esc_url( get_theme_mod( 'pmp_zh_url', 'https://www.perpetual.com.my/' ) ); ?>" lang="zh">中文</a>
     </nav>
   </div>
 </div>
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand-plaque" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Perpetual Memorial Park 万富山庄 home', 'pmp' ); ?>">
-      <img src="https://www.perpetual.com.my/perpetual.svg" alt="" width="66" height="91">
-    </a>
+    <a class="brand-plaque" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Perpetual Memorial Park 万富山庄 home', 'pmp' ); ?>"><span style="position:absolute;left:-9999px">Perpetual Memorial Park 万富山庄</span></a>
 
     <nav class="nav" id="nav" aria-label="<?php esc_attr_e( 'Main', 'pmp' ); ?>">
       <?php

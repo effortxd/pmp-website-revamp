@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMP_THEME_VERSION', '1.0.0' );
+define( 'PMP_THEME_VERSION', '1.0.1' );
 
 /**
  * Theme setup: supports, menus.
@@ -21,16 +21,6 @@ function pmp_setup() {
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' )
 	);
-	add_theme_support(
-		'custom-logo',
-		array(
-			'width'       => 66,
-			'height'      => 91,
-			'flex-width'  => true,
-			'flex-height' => true,
-		)
-	);
-
 	register_nav_menus(
 		array(
 			'primary' => __( 'Primary Menu', 'pmp' ),
@@ -38,19 +28,6 @@ function pmp_setup() {
 	);
 }
 add_action( 'after_setup_theme', 'pmp_setup' );
-
-/**
- * Early head output, printed before enqueued styles to mirror the static head:
- * font preconnects and the js-gate / splash-seen class script.
- */
-function pmp_head_early() {
-	?>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pmpSplash'))document.documentElement.classList.add('splash-seen');else sessionStorage.setItem('pmpSplash','1')}catch(e){}</script>
-	<?php
-}
-add_action( 'wp_head', 'pmp_head_early', 0 );
 
 /**
  * Enqueue fonts, stylesheet and behaviour script.
@@ -111,6 +88,10 @@ function pmp_customize_register( $wp_customize ) {
 			'default' => 'Parks open 9am–5pm, every day',
 			'label'   => __( 'Opening hours line', 'pmp' ),
 		),
+		'pmp_zh_url'   => array(
+			'default' => 'https://www.perpetual.com.my/',
+			'label'   => __( 'Chinese site URL (topbar 中文 link)', 'pmp' ),
+		),
 	);
 
 	foreach ( $settings as $id => $args ) {
@@ -168,36 +149,6 @@ function pmp_wa_link( $message = '' ) {
 	}
 
 	return 'https://wa.me/' . $number . '?text=' . rawurlencode( $message );
-}
-
-if ( ! function_exists( 'pmp_nav_fallback' ) ) {
-	/**
-	 * Primary menu fallback: the static navigation from the design, including
-	 * the Plan Ahead dropdown group.
-	 */
-	function pmp_nav_fallback() {
-		?>
-		<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About', 'pmp' ); ?></a>
-		<div class="nav__group">
-			<button type="button" aria-expanded="false" aria-controls="plan-ahead-menu"><?php esc_html_e( 'Plan Ahead', 'pmp' ); ?>
-				<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-			</button>
-			<div class="nav__menu" id="plan-ahead-menu">
-				<a href="<?php echo esc_url( home_url( '/products/' ) ); ?>"><?php esc_html_e( 'All Products & Pricing', 'pmp' ); ?></a>
-				<a href="<?php echo esc_url( home_url( '/landed-plots/' ) ); ?>"><?php esc_html_e( 'Landed Burial Plots', 'pmp' ); ?></a>
-				<a href="<?php echo esc_url( home_url( '/urn-compartments/' ) ); ?>"><?php esc_html_e( 'Urn Compartments', 'pmp' ); ?></a>
-				<a href="<?php echo esc_url( home_url( '/heng-ding-lou/' ) ); ?>"><?php esc_html_e( 'HDL · Heng Ding Lou', 'pmp' ); ?></a>
-				<a href="<?php echo esc_url( home_url( '/promotions/' ) ); ?>"><?php esc_html_e( 'Promotions', 'pmp' ); ?></a>
-			</div>
-		</div>
-		<a href="<?php echo esc_url( home_url( '/locations/' ) ); ?>"><?php esc_html_e( 'Our Parks', 'pmp' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/traditions/' ) ); ?>"><?php esc_html_e( 'Traditions', 'pmp' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/news-events/' ) ); ?>"><?php esc_html_e( 'News & Events', 'pmp' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/perpetual-care/' ) ); ?>"><?php esc_html_e( 'Perpetual Care', 'pmp' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/faq/' ) ); ?>"><?php esc_html_e( 'FAQ', 'pmp' ); ?></a>
-		<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>"><?php esc_html_e( 'Contact', 'pmp' ); ?></a>
-		<?php
-	}
 }
 
 require get_template_directory() . '/inc/post-types.php';

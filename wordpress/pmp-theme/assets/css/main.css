@@ -171,21 +171,29 @@ p { margin: 0 0 1em; }
 .topbar .lang [aria-current="true"] { background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .topbar__hide-sm { display: none; } }
 
-/* ---------- Hanging brand plaque — the official logo on a white tab,
-     hanging from the orange bar exactly as on perpetual.com.my; shortens on scroll ---------- */
+/* ---------- Hanging brand plaque — the EXACT live-site treatment:
+     white 90x125 tab, perpetual.svg background at 90%; on scroll it swaps to
+     the horizontal perpetual-en.svg (perpetual-zh.svg on Chinese pages) at 150x50 ---------- */
 .brand-plaque {
   position: absolute; top: -40px; left: clamp(20px, 4.5vw, 44px); z-index: 65;
-  display: block; background: #fff; padding: 14px 15px 12px; width: 96px;
-  box-shadow: 0 10px 24px rgba(47, 58, 52, 0.16);
-  border-radius: 0 0 3px 3px; text-decoration: none;
-  transition: top 300ms ease, padding 300ms ease, width 300ms ease;
+  display: block; width: 90px; height: 125px; padding: 5px;
+  background-color: #fff;
+  background-image: url("https://www.perpetual.com.my/perpetual.svg");
+  background-position: 50% 50%; background-size: 90%; background-repeat: no-repeat;
+  box-shadow: 2px 2px 5px 2px rgba(0, 0, 0, 0.1);
+  text-decoration: none; transition: 0.15s ease-in;
 }
 .brand-plaque:hover { text-decoration: none; }
-.brand-plaque img { display: block; width: 100%; height: auto; transition: width 300ms ease; margin: 0 auto; }
-html.scrolled .brand-plaque { top: 0; padding: 12px 13px 10px; width: 78px; }
-@media (max-width: 640px) {
-  .brand-plaque { width: 84px; padding: 12px 13px 10px; }
-  html.scrolled .brand-plaque { width: 70px; }
+html.scrolled .brand-plaque {
+  top: 0; width: 150px; height: 50px;
+  background-image: url("https://www.perpetual.com.my/perpetual-en.svg");
+}
+html[lang^="zh"].scrolled .brand-plaque {
+  background-image: url("https://www.perpetual.com.my/perpetual-zh.svg");
+}
+@media (max-width: 800px) {
+  .brand-plaque { width: 50px; height: 70px; }
+  html.scrolled .brand-plaque { width: 128px; height: 44px; }
 }
 
 /* ---------- Opening splash — exact choreography of perpetual.com.my
@@ -232,7 +240,7 @@ html.splash-seen .splash { display: none !important; }
   border-bottom: 1px solid var(--pmp-line);
 }
 .site-header__inner { display: flex; align-items: center; gap: 26px; min-height: 78px; padding-left: calc(clamp(20px, 4.5vw, 44px) + 112px); }
-@media (max-width: 640px) { .site-header__inner { padding-left: calc(20px + 84px); } }
+@media (max-width: 800px) { .site-header__inner { padding-left: calc(20px + 62px); } }
 /* brand lockup — mirrors the official logo: emblem, orange wordmark, grey characters */
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 .brand:hover { text-decoration: none; }

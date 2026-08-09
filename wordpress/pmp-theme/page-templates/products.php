@@ -150,7 +150,6 @@ get_header();
   .prod[hidden] { display: none; }
 </style>
 
-<main id="main">
 
   <section class="hero hero--page">
     <span class="vmark vmark--dark" aria-hidden="true">万富产品</span>
@@ -224,7 +223,6 @@ get_header();
   </section>
   <?php endforeach; ?>
 
-</main>
 
 <script>
 (function () {

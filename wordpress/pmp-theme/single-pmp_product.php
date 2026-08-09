@@ -95,7 +95,6 @@ get_header();
   .single-prod__note { font-size: 13.5px; margin-top: 26px; }
 </style>
 
-<main id="main">
 
 <?php while ( have_posts() ) : ?>
 	<?php
@@ -164,7 +163,6 @@ get_header();
 
 <?php endwhile; ?>
 
-</main>
 
 <?php
 get_footer();

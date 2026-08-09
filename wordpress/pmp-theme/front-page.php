@@ -19,13 +19,6 @@ get_header();
 $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Memorial Park.' );
 ?>
 
-<div class="splash" id="splash" aria-hidden="true">
-  <div class="splash__base"></div>
-  <div class="splash__reveal"></div>
-</div>
-
-<main id="main">
-
   <?php /* Hero — full-bleed photography */ ?>
   <section class="hero hero--photo">
     <div class="hero__bg" aria-hidden="true">
@@ -235,7 +228,6 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
     </div>
   </section>
 
-</main>
 
 <?php
 get_footer();
