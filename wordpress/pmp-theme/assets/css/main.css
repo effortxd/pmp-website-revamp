@@ -26,7 +26,7 @@
   --radius-panel: 4px;
   --radius-pill: 999px;
 
-  --container: 1240px;
+  --container: 1180px;
   --section-y: clamp(64px, 10vw, 128px);
 }
 
@@ -75,7 +75,7 @@ h1, h2, h3, h4 {
 p { margin: 0 0 1em; }
 .muted { color: var(--pmp-ink-muted); }
 
-.container { max-width: var(--container); margin: 0 auto; padding: 0 clamp(20px, 4.5vw, 44px); }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 clamp(22px, 5vw, 56px); }
 .section { padding: var(--section-y) 0; position: relative; }
 .section--paper { background: var(--pmp-paper); border-top: 1px solid var(--pmp-line); border-bottom: 1px solid var(--pmp-line); }
 .section--forest { background: linear-gradient(168deg, var(--pmp-forest), var(--pmp-forest-deep)); color: rgba(255, 255, 255, 0.92); }
@@ -165,8 +165,8 @@ p { margin: 0 0 1em; }
 /* ---------- Top utility bar — brand orange, as on the live site ---------- */
 .topbar { background: var(--pmp-bronze); color: rgba(255, 255, 255, 0.92); font-size: 12.5px; }
 .topbar__inner { display: flex; align-items: center; gap: 26px; min-height: 40px; padding-left: 148px; }
-@media (max-width: 800px) { .topbar__inner { padding-left: 72px; gap: 16px; } }
-@media (max-width: 640px) { .topbar__inner { padding-left: 70px; gap: 14px; font-size: 12px; } }
+@media (max-width: 800px) { .topbar__inner { padding-left: 20px; gap: 16px; } }
+@media (max-width: 640px) { .topbar__inner { padding-left: 20px; gap: 14px; font-size: 12px; } }
 .topbar a { color: rgba(255, 255, 255, 0.92); font-weight: 600; }
 .topbar a:hover { color: #fff; text-decoration: underline; }
 .topbar__spacer { margin-left: auto; }
@@ -182,7 +182,7 @@ p { margin: 0 0 1em; }
   position: absolute; top: -40px; left: clamp(20px, 4.5vw, 44px); z-index: 2;
   display: block; width: 90px; height: 125px; padding: 5px;
   background-color: #fff;
-  background-image: url("https://www.perpetual.com.my/perpetual.svg");
+  background-image: url("../img/perpetual.svg");
   background-position: 50% 50%; background-size: 90%; background-repeat: no-repeat;
   box-shadow: 2px 2px 5px 2px rgba(0, 0, 0, 0.1);
   text-decoration: none; transition: 0.15s ease-in;
@@ -190,14 +190,16 @@ p { margin: 0 0 1em; }
 .brand-plaque:hover { text-decoration: none; }
 html.scrolled .brand-plaque {
   top: 0; width: 150px; height: 50px;
-  background-image: url("https://www.perpetual.com.my/perpetual-en.svg");
+  background-image: url("../img/perpetual-en.svg");
 }
 html[lang^="zh"].scrolled .brand-plaque {
-  background-image: url("https://www.perpetual.com.my/perpetual-zh.svg");
+  background-image: url("../img/perpetual-zh.svg");
 }
+/* Mobile: the plaque sits INSIDE the header only — it never hangs into the
+   topbar, so it can never cover the hotline or the menu button. */
 @media (max-width: 800px) {
-  .brand-plaque { width: 44px; height: 62px; top: -22px; left: 14px; }
-  html.scrolled .brand-plaque { width: 84px; height: 30px; }
+  .brand-plaque { width: 46px; height: 58px; top: 0; left: 16px; padding: 4px; box-shadow: 0 4px 12px rgba(47,58,52,.12); }
+  html.scrolled .brand-plaque { width: 84px; height: 34px; }
 }
 
 /* ---------- Opening splash — exact choreography of perpetual.com.my
@@ -206,33 +208,33 @@ html[lang^="zh"].scrolled .brand-plaque {
 .splash { display: none; }
 html.js .splash {
   display: block; position: fixed; inset: 0; z-index: 200;
-  animation: splashFadeout 1s ease 2s 1 normal forwards;
+  animation: splashFadeout .9s ease 2.4s 1 normal forwards;
 }
 .splash__base {
   position: absolute; inset: 0;
   background-color: #8a3200;
-  background-image: url("https://www.perpetual.com.my/bg-pattern2.webp");
+  background-image: url("../img/bg-pattern2.webp");
   background-size: cover; background-position: 50% 50%;
 }
 .splash__reveal {
   position: absolute; inset: 0; opacity: 0;
-  background-image: url("https://www.perpetual.com.my/bg-enter.webp");
+  background-image: url("../img/bg-enter.webp");
   background-size: cover; background-position: 50% 50%;
-  -webkit-mask: url("https://www.perpetual.com.my/perpetual-shape.svg") 50% 50% / 0px no-repeat;
-  mask: url("https://www.perpetual.com.my/perpetual-shape.svg") 50% 50% / 0px no-repeat;
-  animation: splashAni 3s ease 1s 1 normal forwards;
+  -webkit-mask: url("../img/perpetual-shape.svg") 50% 50% / 0px no-repeat;
+  mask: url("../img/perpetual-shape.svg") 50% 50% / 0px no-repeat;
+  animation: splashAni 2.6s cubic-bezier(.4,0,.2,1) .35s 1 normal forwards;
 }
 @media (max-width: 600px) {
-  .splash__reveal { background-image: url("https://www.perpetual.com.my/bg-enterM.webp"); }
+  .splash__reveal { background-image: url("../img/bg-enterM.webp"); }
 }
 @keyframes splashAni {
   0% { -webkit-mask-size: 0px; mask-size: 0px; opacity: 0; }
-  10% { -webkit-mask-size: 0px; mask-size: 0px; opacity: 1; }
-  100% { -webkit-mask-size: 350%; mask-size: 350%; opacity: 1; }
+  8% { -webkit-mask-size: 60px; mask-size: 60px; opacity: 1; }
+  100% { -webkit-mask-size: 420%; mask-size: 420%; opacity: 1; }
 }
 @keyframes splashFadeout { 100% { opacity: 0; visibility: hidden; } }
 html.js .splash.done { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 400ms ease; }
-html.splash-seen .splash { display: none !important; }
+
 @media (prefers-reduced-motion: reduce) { html.js .splash { display: none !important; } }
 
 /* ---------- Header ---------- */
@@ -244,7 +246,7 @@ html.splash-seen .splash { display: none !important; }
   border-bottom: 1px solid var(--pmp-line);
 }
 .site-header__inner { display: flex; align-items: center; gap: 26px; min-height: 78px; padding-left: calc(clamp(20px, 4.5vw, 44px) + 112px); }
-@media (max-width: 800px) { .site-header__inner { padding-left: calc(20px + 108px); gap: 12px; } }
+@media (max-width: 800px) { .site-header__inner { padding-left: 116px; gap: 12px; min-height: 66px; } }
 /* brand lockup — mirrors the official logo: emblem, orange wordmark, grey characters */
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 .brand:hover { text-decoration: none; }
@@ -333,7 +335,7 @@ html.splash-seen .splash { display: none !important; }
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(100deg, rgba(23, 43, 37, .92) 22%, rgba(23, 43, 37, .55) 60%, rgba(23, 43, 37, .35));
 }
-.hero__inner { position: relative; z-index: 2; padding: clamp(84px, 13vw, 168px) 0; max-width: 820px; }
+.hero__inner { position: relative; z-index: 2; padding: clamp(84px, 13vw, 168px) 0; max-width: 780px; padding-left: clamp(0px, 1.6vw, 34px); }
 .hero h1 {
   color: #fff; font-size: clamp(46px, 6.8vw, 92px);
   letter-spacing: -0.01em; margin-bottom: 24px; line-height: 1.0;

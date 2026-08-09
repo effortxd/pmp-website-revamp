@@ -89,17 +89,15 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* Opening splash — once per session, skippable, never under reduced motion */
+  /* Opening splash — plays on every visit to the home page (as on the live
+     site), click to skip, and never shown under reduced-motion settings. */
   var splash = document.getElementById("splash");
   if (splash) {
-    var seen = false;
-    try { seen = !!sessionStorage.getItem("pmpSplash"); } catch (e) {}
-    if (seen || reduced) {
+    if (reduced) {
       splash.remove();
     } else {
-      try { sessionStorage.setItem("pmpSplash", "1"); } catch (e) {}
       var dismiss = function () { splash.classList.add("done"); };
-      setTimeout(dismiss, 3150);
+      setTimeout(dismiss, 3300);
       splash.addEventListener("click", dismiss);
     }
   }

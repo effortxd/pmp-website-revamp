@@ -138,7 +138,7 @@ $pmp_wa_url  = pmp_wa_link( 'Hello! I would like to learn more about Perpetual M
 <link rel="icon" href="https://www.perpetual.com.my/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('pmpSplash'))document.documentElement.classList.add('splash-seen')}catch(e){}</script>
+<script>document.documentElement.classList.add('js')</script>
 <?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
