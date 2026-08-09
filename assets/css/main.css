@@ -197,9 +197,11 @@ html[lang^="zh"].scrolled .brand-plaque {
 }
 /* Mobile: the plaque sits INSIDE the header only — it never hangs into the
    topbar, so it can never cover the hotline or the menu button. */
+/* Mobile: plaque is pinned inside the sticky header (never over the topbar)
+   and hangs a little below it, as the live site's does. */
 @media (max-width: 800px) {
-  .brand-plaque { width: 46px; height: 58px; top: 0; left: 16px; padding: 4px; box-shadow: 0 4px 12px rgba(47,58,52,.12); }
-  html.scrolled .brand-plaque { width: 84px; height: 34px; }
+  .brand-plaque { width: 50px; height: 78px; top: 0; left: 16px; padding: 5px; box-shadow: 2px 3px 8px rgba(0,0,0,.12); }
+  html.scrolled .brand-plaque { width: 96px; height: 40px; }
 }
 
 /* ---------- Opening splash — exact choreography of perpetual.com.my
