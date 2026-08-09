@@ -1,0 +1,20 @@
+/*
+Theme Name: Perpetual Memorial Park
+Theme URI: https://www.perpetual.com.my/
+Author: Perpetual Memorial Park
+Author URI: https://www.perpetual.com.my/
+Description: Bilingual (EN/中文) classic theme for Perpetual Memorial Park 万富山庄 — landed burial plots, urn compartments and the HDL premium columbarium across three serene parks in Kulai, Ulu Choh and Ipoh. Includes product and promotion post types, park-aware pricing meta, WhatsApp enquiry links and the signature splash, plaque and topbar treatments.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: pmp
+Tags: custom-menu, custom-logo, featured-images, two-columns, translation-ready
+*/
+
+/*
+This stylesheet exists to hold the theme header only.
+All presentation styles are enqueued from assets/css/main.css — see pmp_enqueue_assets() in functions.php.
+*/
