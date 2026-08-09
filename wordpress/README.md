@@ -84,6 +84,11 @@ Under **Appearance → Customize**, the theme adds contact settings used by the 
 | WhatsApp number | `60182868889` |
 | Email | `info@perpetual.com.my` |
 | Opening hours | `Parks open 9am–5pm, every day` |
+| Chinese site URL | `https://www.perpetual.com.my/` |
+
+The **Chinese site URL** is what the top bar's 中文 link points at. It ships pointing
+at the legacy live site — repoint it once the Chinese pages exist in this install
+(or at the `zh/` build of the prototype if that is hosted separately).
 
 WhatsApp CTAs throughout the theme are built from the WhatsApp number, so changing it once updates every button.
 
@@ -95,18 +100,31 @@ The prototype HTML pages (`about.html`, `traditions.html`, `faq.html`, etc.) are
 
 Fix internal links as you paste: prototype links like `about.html` should become WordPress permalinks (`/about/`).
 
-### Assets that are currently hotlinked
+### Brand assets are bundled — do not strip them
 
-The prototype (and therefore pasted page content) hotlinks these external assets. Fine for staging; for production, move the images into the WordPress Media Library and update the URLs:
+`pmp-theme/assets/img/` ships eight brand files: `perpetual.svg`, `perpetual-en.svg`,
+`perpetual-zh.svg`, `perpetual-shape.svg`, `bg-enter.webp`, `bg-enterM.webp`,
+`bg-pattern2.webp` and `favicon.ico`. These **must stay with the theme**.
 
-**Move to the Media Library:**
+The opening splash reveals the entry photograph through `perpetual-shape.svg` used as
+a CSS mask, and browsers enforce CORS on mask images — served cross-origin the mask
+silently fails and the splash degrades to a flat coloured panel. The same applies to
+the header plaque logos, which are CSS backgrounds. Keeping these files local also
+means the site does not break if the legacy CMS goes offline.
 
-- All imagery under `https://cms.perpetual.com.my/assets/images/...` — this includes:
-  - Hero/garden visuals (`heng-ding-lou/1k_PMP-Garden-Visual-1.jpg`, HDL banner webp files, HDL logo)
-  - Product card images (`product/plot-img*.jpg`, `product/_card800X560/...webp`)
-  - Park/location photos (`location/locations-product-{kulai,uluchoh,ipoh}.png`)
-- The favicon (`https://www.perpetual.com.my/favicon.ico`) and logo (`https://www.perpetual.com.my/perpetual.svg`) — bundle locally or upload to Media Library.
-- Product photos for imported `pmp_product` posts should be added as featured images (the JSON export contains no image URLs, so images are assigned manually in wp-admin).
+### Photography that is still hotlinked
+
+Page content pasted from the prototype references photographs on
+`https://cms.perpetual.com.my/assets/images/...`. Fine for staging; before launch,
+upload them to the Media Library and update the URLs:
+
+- Hero/garden visuals (`heng-ding-lou/1k_PMP-Garden-Visual-1.jpg`, the HDL banner webp)
+- Product card images (`product/plot-img*.jpg`, `product/_card800X560/...webp`)
+- Park/location photos (`location/locations-product-{kulai,uluchoh,ipoh}.png` — note
+  these are 290×320 portrait crops; request landscape renditions for the 16:10 cards)
+- News/ceremony photography (`news-release/_card800X560/...webp`)
+- Product photos for imported `pmp_product` posts are added as featured images
+  (the JSON export carries no image URLs, so they are assigned manually in wp-admin).
 
 **Can stay external:**
 

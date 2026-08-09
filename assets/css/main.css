@@ -206,7 +206,8 @@ html[lang^="zh"].scrolled .brand-plaque {
 
 /* ---------- Opening splash — exact choreography of perpetual.com.my
      (rust+pattern base; park photo revealed through the growing logo-shape mask;
-      whole layer fades at 2s). js-gated, session-once, click-to-skip. ---------- */
+      whole layer fades out). Plays on every home-page visit, click to skip,
+      skipped entirely under prefers-reduced-motion. ---------- */
 .splash { display: none; }
 html.js .splash {
   display: block; position: fixed; inset: 0; z-index: 200;
@@ -403,6 +404,8 @@ a.card:hover { text-decoration: none; }
 .card--photo { padding: 0; overflow: hidden; }
 .card--photo figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: linear-gradient(140deg, #31493f, #1d332b); }
 .card--photo figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms cubic-bezier(.2,.6,.2,1); }
+/* Park tiles are portrait CMS crops — anchor to the top so statues keep their heads. */
+img[src*="locations-product-"] { object-position: 50% 12%; }
 .card--photo:hover figure img { transform: scale(1.035); }
 .card--photo .card__body { padding: 24px 26px 28px; display: flex; flex-direction: column; flex: 1; }
 

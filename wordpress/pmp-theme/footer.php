@@ -24,10 +24,10 @@ $pmp_wa_url     = pmp_wa_link( 'Hello! I would like to learn more about Perpetua
     <div class="footer-main">
       <div class="footer-brand">
         <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Perpetual Memorial Park home', 'pmp' ); ?>">
-          <img class="brand__emblem" src="https://www.perpetual.com.my/favicon.ico" alt="" width="40" height="40">
+          <img class="brand__emblem" src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/favicon.ico' ); ?>" alt="" width="40" height="40">
           <span class="brand__name"><b><?php esc_html_e( 'Perpetual', 'pmp' ); ?></b><small>万富山庄 · Memorial Park</small></span>
         </a>
-        <div class="footer-logo"><img src="https://www.perpetual.com.my/perpetual.svg" alt="<?php esc_attr_e( 'Perpetual Memorial Park 萬富 logo', 'pmp' ); ?>" loading="lazy"></div>
+        <div class="footer-logo"><img src="<?php echo esc_url( get_template_directory_uri() . '/assets/img/perpetual.svg' ); ?>" alt="<?php esc_attr_e( 'Perpetual Memorial Park 萬富 logo', 'pmp' ); ?>" loading="lazy"></div>
         <p style="margin-top:16px"><?php esc_html_e( 'Caring for families across generations since 1994 — three serene memorial parks in Kulai, Ulu Choh and Ipoh, tended with care in perpetuity.', 'pmp' ); ?></p>
         <div class="footer-social">
           <a href="<?php echo esc_url( 'https://www.facebook.com/PerpetualMemorialParkBerhad' ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Facebook', 'pmp' ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.87.24-1.46 1.49-1.46h1.4V5.03c-.28-.04-1.23-.12-2.34-.12-2.31 0-3.9 1.41-3.9 4v2.09H7.7v3h2.45v7h3.35Z"/></svg></a>

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMP_THEME_VERSION', '1.0.2' );
+define( 'PMP_THEME_VERSION', '1.0.3' );
 
 /**
  * Theme setup: supports, menus.
@@ -56,6 +56,85 @@ function pmp_enqueue_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'pmp_enqueue_assets' );
+
+/**
+ * Default social preview image, overridden by a page's featured image.
+ *
+ * @return string
+ */
+function pmp_share_image() {
+	if ( is_singular() && has_post_thumbnail() ) {
+		$src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full' );
+		if ( $src ) {
+			return $src[0];
+		}
+	}
+
+	return 'https://cms.perpetual.com.my/assets/images/heng-ding-lou/1k_PMP-Garden-Visual-1.jpg';
+}
+
+/**
+ * Open Graph tags so shared links (WhatsApp is the primary channel) preview well.
+ */
+function pmp_open_graph() {
+	$title = wp_get_document_title();
+	$desc  = get_bloginfo( 'description' );
+
+	if ( is_singular() ) {
+		$excerpt = get_the_excerpt();
+		if ( $excerpt ) {
+			$desc = $excerpt;
+		}
+	}
+
+	printf(
+		'<meta name="theme-color" content="#172b25">' . "\n" .
+		'<meta property="og:type" content="website">' . "\n" .
+		'<meta property="og:site_name" content="%s">' . "\n" .
+		'<meta property="og:title" content="%s">' . "\n" .
+		'<meta property="og:description" content="%s">' . "\n" .
+		'<meta property="og:image" content="%s">' . "\n" .
+		'<meta property="og:url" content="%s">' . "\n" .
+		'<meta property="og:locale" content="en_MY">' . "\n",
+		esc_attr( get_bloginfo( 'name' ) ),
+		esc_attr( $title ),
+		esc_attr( wp_strip_all_tags( $desc ) ),
+		esc_url( pmp_share_image() ),
+		esc_url( home_url( add_query_arg( array() ) ) )
+	);
+}
+add_action( 'wp_head', 'pmp_open_graph', 5 );
+
+/**
+ * Organization structured data, emitted on the front page only.
+ */
+function pmp_structured_data() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+
+	$data = array(
+		'@context'    => 'https://schema.org',
+		'@type'       => 'Organization',
+		'name'        => get_bloginfo( 'name' ),
+		'alternateName' => '万富山庄',
+		'url'         => home_url( '/' ),
+		'logo'        => get_template_directory_uri() . '/assets/img/perpetual.svg',
+		'foundingDate' => '1994',
+		'email'       => pmp_setting( 'pmp_email' ),
+		'telephone'   => pmp_setting( 'pmp_hotline' ),
+		'sameAs'      => array(
+			'https://www.facebook.com/PerpetualMemorialParkBerhad',
+			'https://www.instagram.com/perpetual.memorial.park/',
+			'https://www.youtube.com/@perpetualmemorialpark',
+			'https://www.tiktok.com/@perpetual_2023',
+			'https://www.xiaohongshu.com/user/profile/62dd64f7000000001e01ec5f',
+		),
+	);
+
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'pmp_structured_data', 6 );
 
 /**
  * Customizer: contact details used across the topbar, footer and CTAs.

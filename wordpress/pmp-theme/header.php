@@ -135,7 +135,7 @@ $pmp_wa_url  = pmp_wa_link( 'Hello! I would like to learn more about Perpetual M
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#172b25">
-<link rel="icon" href="https://www.perpetual.com.my/favicon.ico">
+<link rel="icon" href="<?php echo esc_url( get_template_directory_uri() . '/assets/img/favicon.ico' ); ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
@@ -168,7 +168,7 @@ $pmp_wa_url  = pmp_wa_link( 'Hello! I would like to learn more about Perpetual M
 
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="brand-plaque" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Perpetual Memorial Park 万富山庄 home', 'pmp' ); ?>"><span style="position:absolute;left:-9999px">Perpetual Memorial Park 万富山庄</span></a>
+    <a class="brand-plaque" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php esc_attr_e( 'Perpetual Memorial Park 万富山庄 home', 'pmp' ); ?>"><span class="sr-only" style="position:absolute;left:-9999px">Perpetual Memorial Park 万富山庄</span></a>
 
     <nav class="nav" id="nav" aria-label="<?php esc_attr_e( 'Main', 'pmp' ); ?>">
       <?php
