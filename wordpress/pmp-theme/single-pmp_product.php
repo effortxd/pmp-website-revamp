@@ -86,12 +86,12 @@ get_header();
 <style>
   .single-prod { max-width: 680px; }
   .single-prod__pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-  .single-prod__zh { display: block; font-family: var(--font-zh); font-size: .5em; font-weight: 500; letter-spacing: .3em; color: #f7c463; margin-top: 12px; }
+  .single-prod__zh { display: block; font-family: var(--font-zh); font-size: .5em; font-weight: 500; letter-spacing: .3em; color: #f5b041; margin-top: 12px; }
   .single-prod .prod__prices { display: grid; gap: 9px; margin: 0 0 30px; }
   .single-prod .pr { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; color: var(--pmp-ink-muted); border-top: 1px dashed var(--pmp-line); padding-top: 9px; }
-  .single-prod .pr b { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--pmp-forest-deep); white-space: nowrap; }
+  .single-prod .pr b { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--pmp-ink-deep); white-space: nowrap; }
   .single-prod__actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 34px; }
-  .single-prod__back { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pmp-bronze-dark); }
+  .single-prod__back { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pmp-brand-deep); }
   .single-prod__note { font-size: 13.5px; margin-top: 26px; }
 </style>
 

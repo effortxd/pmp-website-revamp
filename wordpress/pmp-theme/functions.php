@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMP_THEME_VERSION', '1.0.4' );
+define( 'PMP_THEME_VERSION', '1.1.0' );
 
 /**
  * Theme setup: supports, menus.
@@ -35,7 +35,7 @@ add_action( 'after_setup_theme', 'pmp_setup' );
 function pmp_enqueue_assets() {
 	wp_enqueue_style(
 		'pmp-fonts',
-		'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;600&display=swap',
+		'https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap',
 		array(),
 		null
 	);
@@ -88,7 +88,7 @@ function pmp_open_graph() {
 	}
 
 	printf(
-		'<meta name="theme-color" content="#172b25">' . "\n" .
+		'<meta name="theme-color" content="#8a3200">' . "\n" .
 		'<meta property="og:type" content="website">' . "\n" .
 		'<meta property="og:site_name" content="%s">' . "\n" .
 		'<meta property="og:title" content="%s">' . "\n" .

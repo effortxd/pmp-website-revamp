@@ -134,7 +134,7 @@ $pmp_wa_url  = pmp_wa_link( 'Hello! I would like to learn more about Perpetual M
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#172b25">
+<meta name="theme-color" content="#8a3200">
 <link rel="icon" href="<?php echo esc_url( get_template_directory_uri() . '/assets/img/favicon.ico' ); ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,7 +144,7 @@ $pmp_wa_url  = pmp_wa_link( 'Hello! I would like to learn more about Perpetual M
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="skip-link" href="#main" style="position:absolute;left:-9999px;top:0;background:#172b25;color:#fff;padding:10px 18px;z-index:100;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'"><?php esc_html_e( 'Skip to content', 'pmp' ); ?></a>
+<a class="skip-link" href="#main" style="position:absolute;left:-9999px;top:0;background:#8a3200;color:#fff;padding:10px 18px;z-index:100;" onfocus="this.style.left='0'" onblur="this.style.left='-9999px'"><?php esc_html_e( 'Skip to content', 'pmp' ); ?></a>
 
 <?php if ( is_front_page() ) : ?>
 <div class="splash" id="splash" aria-hidden="true">
@@ -191,7 +191,7 @@ $pmp_wa_url  = pmp_wa_link( 'Hello! I would like to learn more about Perpetual M
     </a>
 
     <button class="nav__toggle" aria-expanded="false" aria-controls="nav" aria-label="<?php esc_attr_e( 'Menu', 'pmp' ); ?>">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="wave-icon" width="40" height="26" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 6c5-3.2 9-3.2 14 0s9 3.2 14 0"/><path d="M2 14c5-3.2 9-3.2 14 0s9 3.2 14 0"/><path d="M2 22c5-3.2 9-3.2 14 0s9 3.2 14 0"/></svg>
     </button>
   </div>
 </header>

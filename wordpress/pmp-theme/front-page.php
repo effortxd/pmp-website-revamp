@@ -4,7 +4,7 @@
  *
  * Ports the prototype homepage (index.html) one-to-one: opening splash,
  * photographic hero, editorial opener with stats, Plan Ahead bento, Why
- * Perpetual split, parks panorama, Perpetual Care forest band, traditions
+ * Perpetual split, parks panorama, Perpetual Care brand band, traditions
  * teasers and the closing CTA.
  *
  * Phase 2: move section copy (headings, paragraphs, stats) into Customizer
@@ -34,7 +34,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
         <p class="hero__sub reveal" data-delay="120"><?php esc_html_e( 'For over thirty years, Malaysian families have entrusted us with their most enduring tribute — three garden parks tended in perpetuity, anchored by our 100-acre freehold flagship in Kulai.', 'pmp' ); ?></p>
         <div class="hero__actions reveal" data-delay="180">
           <a class="btn btn--primary" href="<?php echo esc_url( $pmp_wa_url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Chat with a care consultant', 'pmp' ); ?></a>
-          <a class="tlink" style="color:#f7c463" href="<?php echo esc_url( home_url( '/locations/' ) ); ?>"><?php esc_html_e( 'Visit our parks', 'pmp' ); ?></a>
+          <a class="tlink" style="color:#f5b041" href="<?php echo esc_url( home_url( '/locations/' ) ); ?>"><?php esc_html_e( 'Visit our parks', 'pmp' ); ?></a>
         </div>
       </div>
     </div>
@@ -137,7 +137,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
           <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-kulai.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Kulai', 'pmp' ); ?>" loading="lazy"></div>
           <div class="panorama__body">
             <span class="panorama__meta"><?php esc_html_e( 'Est. 1994 · 100 acres · Johor', 'pmp' ); ?></span>
-            <h3>Kulai <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-bronze-dark)">古来</span></h3>
+            <h3>Kulai <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">古来</span></h3>
             <p>Our freehold flagship — the first memorial park in Malaysia's south, home to burial plots, garden niches and HDL 恒定楼.</p>
           </div>
         </a>
@@ -146,7 +146,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
           <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-uluchoh.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Ulu Choh', 'pmp' ); ?>" loading="lazy"></div>
           <div class="panorama__body">
             <span class="panorama__meta"><?php esc_html_e( 'Est. 2015 · 10 acres · Pontian', 'pmp' ); ?></span>
-            <h3>Ulu Choh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-bronze-dark)">乌鲁槽</span></h3>
+            <h3>Ulu Choh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">乌鲁槽</span></h3>
             <p><?php esc_html_e( 'Six themed columbarium buildings with some 40,000 niches, a crematorium, two funeral parlours and a Tua Pek Kong temple.', 'pmp' ); ?></p>
           </div>
         </a>
@@ -155,7 +155,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
           <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-ipoh.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Ipoh', 'pmp' ); ?>" loading="lazy"></div>
           <div class="panorama__body">
             <span class="panorama__meta"><?php esc_html_e( 'Est. 2014 · 50 acres · Perak', 'pmp' ); ?></span>
-            <h3>Ipoh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-bronze-dark)">怡保</span></h3>
+            <h3>Ipoh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">怡保</span></h3>
             <p>Fifty acres in the Kinta Valley — 4,000 burial plots, 16,900 niches, and the new Guan Hao Park 观好园.</p>
           </div>
         </a>
@@ -163,8 +163,8 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
     </div>
   </section>
 
-  <?php /* Perpetual Care — forest band */ ?>
-  <section class="section section--forest">
+  <?php /* Perpetual Care — brand band */ ?>
+  <section class="section section--brand">
     <span class="wm" aria-hidden="true">心</span>
     <div class="container">
       <div class="split">
@@ -175,7 +175,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
           <a class="btn btn--ghost-light" style="margin-top:12px" href="<?php echo esc_url( home_url( '/perpetual-care/' ) ); ?>"><?php esc_html_e( 'About our giving back', 'pmp' ); ?></a>
         </div>
         <figure class="pullquote reveal" data-delay="100" style="text-align:left;margin:0">
-          <blockquote style="font-size:clamp(22px,2.6vw,34px);color:#f6f1e8">"我们接受，我们给予。 We Give What We Take."
+          <blockquote style="font-size:clamp(22px,2.6vw,34px);color:#ffffff">"我们接受，我们给予。 We Give What We Take."
             <span class="zh" style="letter-spacing:.3em">我们接受，我们给予</span>
           </blockquote>
           <figcaption style="color:rgba(246,241,232,.55)"><?php esc_html_e( 'The Perpetual Care programme · since 2010', 'pmp' ); ?></figcaption>
@@ -218,7 +218,7 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
   <?php /* Closing CTA */ ?>
   <section class="section cta-band" style="padding-bottom:clamp(72px,10vw,140px)">
     <div class="container">
-      <div style="display:flex;justify-content:center;margin-bottom:26px" class="reveal"><span class="seal" aria-hidden="true"><span>山</span><span>萬</span><span>莊</span><span>富</span></span></div>
+      
       <h2 class="reveal" data-delay="60">Whenever you're ready,<br>we're here</h2>
       <p class="reveal muted" data-delay="120"><?php esc_html_e( 'No appointments, no obligation — a care consultant is a message away, in English, Bahasa Malaysia or 中文.', 'pmp' ); ?></p>
       <div class="hero__actions reveal" data-delay="180">

@@ -136,16 +136,16 @@ get_header();
   .prod-grid { align-items: stretch; }
   .prod__meta { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pmp-ink-muted); margin: 0 0 8px; }
   .prod__name { font-size: 19px; margin-bottom: 14px; }
-  .prod__name .zh { font-family: var(--font-zh); font-size: .85em; color: var(--pmp-bronze-dark); }
+  .prod__name .zh { font-family: var(--font-zh); font-size: .85em; color: var(--pmp-brand-deep); }
   .prod__prices { display: grid; gap: 7px; margin-bottom: 4px; }
   .pr { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--pmp-ink-muted); border-top: 1px dashed var(--pmp-line); padding-top: 7px; }
-  .pr b { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; color: var(--pmp-forest-deep); white-space: nowrap; }
+  .pr b { font-family: var(--font-display); font-size: 15.5px; font-weight: 600; color: var(--pmp-ink-deep); white-space: nowrap; }
   .filters { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; }
   .filters fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .filters legend { float: left; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--pmp-ink-muted); margin-right: 10px; padding: 9px 0; }
   .fbtn { font: inherit; font-size: 13px; font-weight: 600; color: var(--pmp-ink); background: var(--pmp-paper); border: 1px solid var(--pmp-line); border-radius: 999px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
-  .fbtn:hover { border-color: var(--pmp-bronze); color: var(--pmp-bronze-dark); }
-  .fbtn[aria-pressed="true"] { background: var(--pmp-forest); border-color: var(--pmp-forest); color: #fff; }
+  .fbtn:hover { border-color: var(--pmp-brand); color: var(--pmp-brand-deep); }
+  .fbtn[aria-pressed="true"] { background: var(--pmp-grey-structural); border-color: var(--pmp-grey-structural); color: #fff; }
   .fcount { font-size: 13.5px; color: var(--pmp-ink-muted); margin-left: auto; }
   .prod[hidden] { display: none; }
 </style>
