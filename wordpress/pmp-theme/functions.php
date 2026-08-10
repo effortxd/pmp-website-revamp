@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMP_THEME_VERSION', '1.0.3' );
+define( 'PMP_THEME_VERSION', '1.0.4' );
 
 /**
  * Theme setup: supports, menus.

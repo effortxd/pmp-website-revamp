@@ -170,9 +170,19 @@ p { margin: 0 0 1em; }
 .topbar a { color: rgba(255, 255, 255, 0.92); font-weight: 600; }
 .topbar a:hover { color: #fff; text-decoration: underline; }
 .topbar__spacer { margin-left: auto; }
-.topbar .lang { border: 0; gap: 14px; }
-.topbar .lang a, .topbar .lang span { padding: 0; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.72); }
-.topbar .lang [aria-current="true"] { background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.topbar .lang { border: 0; gap: 2px; align-items: center; }
+.topbar .lang a, .topbar .lang span {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 10px; min-width: 40px; font-size: 12.5px; font-weight: 700;
+  color: rgba(255,255,255,.78); border-radius: 3px;
+}
+.topbar .lang a:hover { color: #fff; background: rgba(255,255,255,.14); text-decoration: none; }
+.topbar .lang [aria-current="true"] { background: rgba(255,255,255,.18); color: #fff; text-decoration: none; }
+/* Phones: the switcher is a primary control, so give it a real tap target. */
+@media (max-width: 800px) {
+  .topbar__inner { min-height: 46px; }
+  .topbar .lang a, .topbar .lang span { padding: 11px 12px; min-width: 44px; min-height: 44px; font-size: 13px; }
+}
 @media (max-width: 640px) { .topbar__hide-sm { display: none; } }
 
 /* ---------- Hanging brand plaque — the EXACT live-site treatment:
@@ -249,7 +259,7 @@ html.js .splash.done { opacity: 0; visibility: hidden; pointer-events: none; tra
   border-bottom: 1px solid var(--pmp-line);
 }
 .site-header__inner { display: flex; align-items: center; gap: 26px; min-height: 78px; padding-left: calc(clamp(20px, 4.5vw, 44px) + 112px); }
-@media (max-width: 800px) { .site-header__inner { padding-left: 116px; gap: 12px; min-height: 66px; } }
+@media (max-width: 800px) { .site-header__inner { padding-left: 82px; gap: 12px; min-height: 66px; } }
 /* brand lockup — mirrors the official logo: emblem, orange wordmark, grey characters */
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 .brand:hover { text-decoration: none; }
