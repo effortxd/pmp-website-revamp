@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "note": "Remote images referenced by the finished static pages. Used by wp pmp import-media to sideload originals into the Media Library.",
+  "source": "Perpetual Memorial Park static prototype, 14 English pages",
+  "count": 23,
+  "images": [
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/heng-ding-lou/1k_PMP-Garden-Visual-1.jpg",
+      "filename": "1k_PMP-Garden-Visual-1.jpg",
+      "alt": "Landscaped Garden 花园 zone within Heng Ding Lou, with greenery and natural daylight",
+      "pages": [
+        "about.html",
+        "careers.html",
+        "contact.html",
+        "faq.html",
+        "heng-ding-lou.html",
+        "index.html",
+        "landed-plots.html",
+        "news-events.html",
+        "perpetual-care.html",
+        "products.html",
+        "promotions.html",
+        "traditions.html",
+        "urn-compartments.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/heng-ding-lou/_banner430X780/21959/430x780-HDL-61_2025-07-14-035158_uyii.webp",
+      "filename": "430x780-HDL-61_2025-07-14-035158_uyii.webp",
+      "alt": "Interior of Heng Ding Lou 恒定楼, the premium columbarium at Perpetual Memorial Park Kulai",
+      "pages": [
+        "heng-ding-lou.html",
+        "index.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/heng-ding-lou/homepage-slide1-logo.webp",
+      "filename": "homepage-slide1-logo.webp",
+      "alt": "Heng Ding Lou 恒定楼 emblem",
+      "pages": [
+        "heng-ding-lou.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/location/locations-product-ipoh.png",
+      "filename": "locations-product-ipoh.png",
+      "alt": "Perpetual Memorial Park Ipoh",
+      "pages": [
+        "careers.html",
+        "contact.html",
+        "index.html",
+        "news-events.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/location/locations-product-kulai.png",
+      "filename": "locations-product-kulai.png",
+      "alt": "Perpetual Memorial Park Kulai",
+      "pages": [
+        "careers.html",
+        "contact.html",
+        "index.html",
+        "news-events.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/location/locations-product-uluchoh.png",
+      "filename": "locations-product-uluchoh.png",
+      "alt": "Perpetual Memorial Park Ulu Choh",
+      "pages": [
+        "careers.html",
+        "contact.html",
+        "index.html",
+        "locations.html",
+        "news-events.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/news-release/_card800X560/10292/perpetual-care_2023-07-28-090920_amlz.webp",
+      "filename": "perpetual-care_2023-07-28-090920_amlz.webp",
+      "alt": "Perpetual Care volunteers at a community giving-back activity",
+      "pages": [
+        "news-events.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/news-release/_card800X560/22749/DSC09333.webp",
+      "filename": "DSC09333.webp",
+      "alt": "The Three Saints opening ceremony at Perpetual Memorial Park Kulai",
+      "pages": [
+        "news-events.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/news-release/_card800X560/22936/537355706_1316029487199613_601366220243817370_n.webp",
+      "filename": "537355706_1316029487199613_601366220243817370_n.webp",
+      "alt": "Monks leading the 2025 Enlightenment Ceremony at Perpetual Memorial Park Kulai",
+      "pages": [
+        "news-events.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/preserving-tradition/feature_2026-01-28-052847_fzet.jpg",
+      "filename": "feature_2026-01-28-052847_fzet.jpg",
+      "alt": "Handwoven bamboo lantern with paper-cut characters, from our artisan features",
+      "pages": [
+        "traditions.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/_card800X560/10914/Ipoh-Zone-2B-Standard-Single-Plot-Package-Land.webp",
+      "filename": "Ipoh-Zone-2B-Standard-Single-Plot-Package-Land.webp",
+      "alt": "Standard single plot package land at Perpetual Memorial Park Ipoh",
+      "pages": [
+        "landed-plots.html",
+        "promotions.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/_card800X560/11078/Kulai-Landed-Port-10E-Single-Package-Land.webp",
+      "filename": "Kulai-Landed-Port-10E-Single-Package-Land.webp",
+      "alt": "Single plot package land in a garden zone at Perpetual Memorial Park Kulai",
+      "pages": [
+        "landed-plots.html",
+        "promotions.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/_card800X560/12623/Ulu-Choh-Wan-Fu-Dian-Ancestral-Tablet_800x560_2024-01-15-070932_yehz.webp",
+      "filename": "Ulu-Choh-Wan-Fu-Dian-Ancestral-Tablet_800x560_2024-01-15-070932_yehz.webp",
+      "alt": "Ancestral tablet hall inside the air-conditioned Wan Fu Dian 万富殿 at Ulu Choh",
+      "pages": [
+        "promotions.html",
+        "urn-compartments.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/_card800X560/16079/ningxiangge-05.webp",
+      "filename": "ningxiangge-05.webp",
+      "alt": "Ning Xiang Ge urn compartment hall in Ipoh",
+      "pages": [
+        "index.html",
+        "promotions.html",
+        "urn-compartments.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/_card800X560/21217/PutiGe-26.webp",
+      "filename": "PutiGe-26.webp",
+      "alt": "Urn compartments in the Pu Ti Ge hall at Perpetual Memorial Park Ipoh",
+      "pages": [
+        "urn-compartments.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/_card800X560/21810/%E9%93%B6%E8%97%8F%E9%98%81-03.webp",
+      "filename": "银藏阁-03.webp",
+      "alt": "Niches inside Yin Zang Ge, the newest hall at Perpetual Memorial Park Ipoh",
+      "pages": [
+        "urn-compartments.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/_card800X560/7344/Ulu-Choh-Urn-AA3.webp",
+      "filename": "Ulu-Choh-Urn-AA3.webp",
+      "alt": "Urn compartments in the floral-themed Zone AAA at Ulu Choh",
+      "pages": [
+        "urn-compartments.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/plot-img1.jpg",
+      "filename": "plot-img1.jpg",
+      "alt": "Gardens and memorial grounds at Perpetual Memorial Park Kulai",
+      "pages": [
+        "index.html",
+        "locations.html",
+        "news-events.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/plot-img2.jpg",
+      "filename": "plot-img2.jpg",
+      "alt": "Tree-lined memorial gardens at Perpetual Memorial Park",
+      "pages": [
+        "about.html",
+        "careers.html",
+        "landed-plots.html",
+        "perpetual-care.html",
+        "promotions.html",
+        "traditions.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/plot-img3.jpg",
+      "filename": "plot-img3.jpg",
+      "alt": "Urn compartment hall at Perpetual Memorial Park",
+      "pages": [
+        "promotions.html",
+        "traditions.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/plot-img4.jpg",
+      "filename": "plot-img4.jpg",
+      "alt": "Landscaped burial gardens at the Kulai flagship park, where the story began",
+      "pages": [
+        "about.html",
+        "landed-plots.html",
+        "traditions.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/plot-img5_2024-11-26-035316_ocjl.jpg",
+      "filename": "plot-img5_2024-11-26-035316_ocjl.jpg",
+      "alt": "Landscaped landed burial plots among gardens",
+      "pages": [
+        "index.html",
+        "landed-plots.html"
+      ]
+    },
+    {
+      "url": "https://cms.perpetual.com.my/assets/images/product/urn-feature1.jpg",
+      "filename": "urn-feature1.jpg",
+      "alt": "Columbarium hall interior at Perpetual Memorial Park",
+      "pages": [
+        "urn-compartments.html"
+      ]
+    }
+  ]
+}

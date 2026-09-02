@@ -1,10 +1,11 @@
 <?php
 /**
- * Classic meta boxes for the Product and Promotion post types.
+ * Classic meta boxes for the theme's custom post types.
  *
  * Handles the detail fields shown on product cards (park, category, type,
- * pricing, Chinese name, status, source URL) and the park assignment for
- * promotions, plus the matching admin list columns.
+ * pricing, Chinese name, status, source URL), the park assignment for
+ * promotions, the park visiting details, the columbarium hall details and the
+ * FAQ grouping, plus the matching admin list columns.
  *
  * @package pmp
  */
@@ -54,7 +55,35 @@ function pmp_meta_type_options() {
 }
 
 /**
- * Register the meta boxes for both post types.
+ * FAQ group choices.
+ *
+ * @return array Slug => label pairs.
+ */
+function pmp_meta_faq_group_options() {
+	return array(
+		'getting-started' => __( 'Getting Started', 'pmp' ),
+		'visiting'        => __( 'Visiting', 'pmp' ),
+		'pricing'         => __( 'Pricing', 'pmp' ),
+		'services'        => __( 'Services', 'pmp' ),
+	);
+}
+
+/**
+ * Split a stored comma-separated meta list into slugs.
+ *
+ * @param string $value Stored meta value.
+ * @return array Slugs.
+ */
+function pmp_meta_list_values( $value ) {
+	if ( ! is_string( $value ) || '' === $value ) {
+		return array();
+	}
+
+	return array_values( array_filter( array_map( 'trim', explode( ',', $value ) ) ) );
+}
+
+/**
+ * Register the meta boxes for the theme post types.
  */
 function pmp_add_meta_boxes() {
 	add_meta_box(
@@ -71,6 +100,33 @@ function pmp_add_meta_boxes() {
 		__( 'Promotion Details', 'pmp' ),
 		'pmp_render_promotion_meta_box',
 		'pmp_promotion',
+		'side',
+		'default'
+	);
+
+	add_meta_box(
+		'pmp_park_details',
+		__( 'Park Details', 'pmp' ),
+		'pmp_render_park_meta_box',
+		'pmp_park',
+		'normal',
+		'high'
+	);
+
+	add_meta_box(
+		'pmp_hall_details',
+		__( 'Hall Details', 'pmp' ),
+		'pmp_render_hall_meta_box',
+		'pmp_hall',
+		'normal',
+		'high'
+	);
+
+	add_meta_box(
+		'pmp_faq_details',
+		__( 'FAQ Details', 'pmp' ),
+		'pmp_render_faq_meta_box',
+		'pmp_faq',
 		'side',
 		'default'
 	);
@@ -120,6 +176,34 @@ function pmp_meta_text_field( $key, $label, $value, $placeholder = '', $type = '
 }
 
 /**
+ * Print a checkbox group for a meta field holding several slugs.
+ *
+ * @param string $key     Meta key.
+ * @param string $label   Field label.
+ * @param array  $options Slug => label pairs.
+ * @param string $value   Current comma-separated value.
+ * @param string $help    Optional help text shown under the group.
+ */
+function pmp_meta_checkbox_group_field( $key, $label, $options, $value, $help = '' ) {
+	$field_id = ltrim( $key, '_' );
+	$checked  = pmp_meta_list_values( $value );
+	?>
+	<p>
+		<strong><?php echo esc_html( $label ); ?></strong><br>
+		<?php foreach ( $options as $slug => $option_label ) : ?>
+			<label for="<?php echo esc_attr( $field_id . '-' . $slug ); ?>" style="display:inline-block;margin:6px 18px 0 0">
+				<input type="checkbox" id="<?php echo esc_attr( $field_id . '-' . $slug ); ?>" name="<?php echo esc_attr( $key ); ?>[]" value="<?php echo esc_attr( $slug ); ?>" <?php checked( in_array( $slug, $checked, true ) ); ?>>
+				<?php echo esc_html( $option_label ); ?>
+			</label>
+		<?php endforeach; ?>
+		<?php if ( '' !== $help ) : ?>
+			<br><span class="description"><?php echo esc_html( $help ); ?></span>
+		<?php endif; ?>
+	</p>
+	<?php
+}
+
+/**
  * Render the product details meta box.
  *
  * @param WP_Post $post Current post object.
@@ -159,6 +243,73 @@ function pmp_render_promotion_meta_box( $post ) {
 	$park = get_post_meta( $post->ID, '_pmp_park', true );
 
 	pmp_meta_select_field( '_pmp_park', __( 'Park', 'pmp' ), pmp_meta_park_options(), $park );
+}
+
+/**
+ * Render the park details meta box.
+ *
+ * @param WP_Post $post Current post object.
+ */
+function pmp_render_park_meta_box( $post ) {
+	wp_nonce_field( 'pmp_park_meta', 'pmp_park_meta_nonce' );
+
+	$est_year = get_post_meta( $post->ID, '_pmp_est_year', true );
+	$acreage  = get_post_meta( $post->ID, '_pmp_acreage', true );
+	$address  = get_post_meta( $post->ID, '_pmp_address', true );
+	$maps_url = get_post_meta( $post->ID, '_pmp_maps_url', true );
+	$waze_url = get_post_meta( $post->ID, '_pmp_waze_url', true );
+	$hours    = get_post_meta( $post->ID, '_pmp_hours', true );
+	$name_zh  = get_post_meta( $post->ID, '_pmp_name_zh', true );
+	$products = get_post_meta( $post->ID, '_pmp_products', true );
+	$video    = get_post_meta( $post->ID, '_pmp_video', true );
+
+	pmp_meta_text_field( '_pmp_name_zh', __( 'Chinese Name', 'pmp' ), $name_zh, '万富山庄' );
+	pmp_meta_text_field( '_pmp_est_year', __( 'Established Year', 'pmp' ), $est_year, __( 'e.g. 1994', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_acreage', __( 'Acreage', 'pmp' ), $acreage, __( 'e.g. 100 acres', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_address', __( 'Address', 'pmp' ), $address, __( 'e.g. Lot 785, Jalan Kota Tinggi (6km), 81000 Kulai, Johor', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_hours', __( 'Opening Hours', 'pmp' ), $hours, __( 'e.g. Open 9am–5pm every day', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_maps_url', __( 'Google Maps URL', 'pmp' ), $maps_url, 'https://maps.app.goo.gl/', 'url' );
+	pmp_meta_text_field( '_pmp_waze_url', __( 'Waze URL', 'pmp' ), $waze_url, 'https://waze.com/ul/', 'url' );
+	pmp_meta_checkbox_group_field(
+		'_pmp_products',
+		__( 'Product Lines Offered', 'pmp' ),
+		pmp_meta_category_options(),
+		$products,
+		__( 'Only the lines ticked here are shown for this park.', 'pmp' )
+	);
+	pmp_meta_text_field( '_pmp_video', __( 'YouTube Video ID', 'pmp' ), $video, __( 'e.g. 6v907V5MJZk — a full YouTube link is accepted too', 'pmp' ) );
+}
+
+/**
+ * Render the hall details meta box.
+ *
+ * @param WP_Post $post Current post object.
+ */
+function pmp_render_hall_meta_box( $post ) {
+	wp_nonce_field( 'pmp_hall_meta', 'pmp_hall_meta_nonce' );
+
+	$park       = get_post_meta( $post->ID, '_pmp_park', true );
+	$name_zh    = get_post_meta( $post->ID, '_pmp_name_zh', true );
+	$from_price = get_post_meta( $post->ID, '_pmp_from_price', true );
+	$note       = get_post_meta( $post->ID, '_pmp_note', true );
+
+	pmp_meta_select_field( '_pmp_park', __( 'Park', 'pmp' ), pmp_meta_park_options(), $park );
+	pmp_meta_text_field( '_pmp_name_zh', __( 'Chinese Name', 'pmp' ), $name_zh, '恒定楼' );
+	pmp_meta_text_field( '_pmp_from_price', __( 'From Price', 'pmp' ), $from_price, __( 'e.g. Niches from RM8,888', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_note', __( 'Note', 'pmp' ), $note, __( 'e.g. Now in pre-launch', 'pmp' ) );
+}
+
+/**
+ * Render the FAQ details meta box.
+ *
+ * @param WP_Post $post Current post object.
+ */
+function pmp_render_faq_meta_box( $post ) {
+	wp_nonce_field( 'pmp_faq_meta', 'pmp_faq_meta_nonce' );
+
+	$group = get_post_meta( $post->ID, '_pmp_faq_group', true );
+
+	pmp_meta_select_field( '_pmp_faq_group', __( 'Group', 'pmp' ), pmp_meta_faq_group_options(), $group );
 }
 
 /**
@@ -206,6 +357,138 @@ function pmp_save_text_meta( $post_id, $key, $is_url = false ) {
 		update_post_meta( $post_id, $key, $value );
 	}
 }
+
+/**
+ * Save a checkbox group as a comma-separated list of allowed slugs.
+ *
+ * Call only from a nonce-verified handler: an absent key means every box was
+ * unticked, so the stored value is cleared.
+ *
+ * @param int    $post_id Post ID.
+ * @param string $key     Meta key.
+ * @param array  $options Allowed slug => label pairs.
+ */
+function pmp_save_choice_list_meta( $post_id, $key, $options ) {
+	$raw    = isset( $_POST[ $key ] ) ? (array) wp_unslash( $_POST[ $key ] ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+	$values = array();
+
+	foreach ( $raw as $item ) {
+		$item = sanitize_text_field( $item );
+
+		if ( array_key_exists( $item, $options ) && ! in_array( $item, $values, true ) ) {
+			$values[] = $item;
+		}
+	}
+
+	if ( empty( $values ) ) {
+		delete_post_meta( $post_id, $key );
+	} else {
+		update_post_meta( $post_id, $key, implode( ',', $values ) );
+	}
+}
+
+/**
+ * Save a YouTube video id, accepting a pasted watch, share or embed link.
+ *
+ * @param int    $post_id Post ID.
+ * @param string $key     Meta key.
+ */
+function pmp_save_video_meta( $post_id, $key ) {
+	if ( ! isset( $_POST[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return;
+	}
+
+	$raw = trim( sanitize_text_field( wp_unslash( $_POST[ $key ] ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+
+	if ( preg_match( '#(?:youtu\.be/|/embed/|/shorts/|/live/|[?&]v=)([A-Za-z0-9_-]{11})#', $raw, $matches ) ) {
+		$raw = $matches[1];
+	}
+
+	$value = preg_replace( '/[^A-Za-z0-9_-]/', '', $raw );
+
+	if ( '' === $value ) {
+		delete_post_meta( $post_id, $key );
+	} else {
+		update_post_meta( $post_id, $key, $value );
+	}
+}
+
+/**
+ * Shared guard for the meta save handlers.
+ *
+ * @param int    $post_id     Post ID.
+ * @param string $nonce_field Nonce field name.
+ * @param string $action      Nonce action.
+ * @return bool Whether the meta may be written.
+ */
+function pmp_can_save_meta( $post_id, $nonce_field, $action ) {
+	if ( ! isset( $_POST[ $nonce_field ] ) ) {
+		return false;
+	}
+
+	if ( ! wp_verify_nonce( sanitize_key( $_POST[ $nonce_field ] ), $action ) ) {
+		return false;
+	}
+
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return false;
+	}
+
+	return current_user_can( 'edit_post', $post_id );
+}
+
+/**
+ * Save handler for park meta.
+ *
+ * @param int $post_id Post ID.
+ */
+function pmp_save_park_meta( $post_id ) {
+	if ( ! pmp_can_save_meta( $post_id, 'pmp_park_meta_nonce', 'pmp_park_meta' ) ) {
+		return;
+	}
+
+	pmp_save_text_meta( $post_id, '_pmp_name_zh' );
+	pmp_save_text_meta( $post_id, '_pmp_est_year' );
+	pmp_save_text_meta( $post_id, '_pmp_acreage' );
+	pmp_save_text_meta( $post_id, '_pmp_address' );
+	pmp_save_text_meta( $post_id, '_pmp_hours' );
+	pmp_save_text_meta( $post_id, '_pmp_maps_url', true );
+	pmp_save_text_meta( $post_id, '_pmp_waze_url', true );
+	pmp_save_choice_list_meta( $post_id, '_pmp_products', pmp_meta_category_options() );
+	pmp_save_video_meta( $post_id, '_pmp_video' );
+}
+add_action( 'save_post_pmp_park', 'pmp_save_park_meta' );
+
+/**
+ * Save handler for hall meta.
+ *
+ * @param int $post_id Post ID.
+ */
+function pmp_save_hall_meta( $post_id ) {
+	if ( ! pmp_can_save_meta( $post_id, 'pmp_hall_meta_nonce', 'pmp_hall_meta' ) ) {
+		return;
+	}
+
+	pmp_save_choice_meta( $post_id, '_pmp_park', pmp_meta_park_options() );
+	pmp_save_text_meta( $post_id, '_pmp_name_zh' );
+	pmp_save_text_meta( $post_id, '_pmp_from_price' );
+	pmp_save_text_meta( $post_id, '_pmp_note' );
+}
+add_action( 'save_post_pmp_hall', 'pmp_save_hall_meta' );
+
+/**
+ * Save handler for FAQ meta.
+ *
+ * @param int $post_id Post ID.
+ */
+function pmp_save_faq_meta( $post_id ) {
+	if ( ! pmp_can_save_meta( $post_id, 'pmp_faq_meta_nonce', 'pmp_faq_meta' ) ) {
+		return;
+	}
+
+	pmp_save_choice_meta( $post_id, '_pmp_faq_group', pmp_meta_faq_group_options() );
+}
+add_action( 'save_post_pmp_faq', 'pmp_save_faq_meta' );
 
 /**
  * Save handler for product meta.

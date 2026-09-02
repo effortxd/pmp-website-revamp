@@ -6,42 +6,46 @@
    ============================================================ */
 
 :root {
-  /* --- §1.10 PRIMARY COLOURS (all four are primary; grey is not a neutral) --- */
-  --pmp-brown: #ba4a00;        /* Down to Earth Brown · PANTONE 1525C · dominant, ~50% of branded surface */
-  --pmp-brown-deep: #8a3200;   /* Honest Brown      · PANTONE 7526C */
-  --pmp-brown-red: #a33012;    /* Compassion Brown  · PANTONE 174C  */
-  --pmp-grey: #58595b;         /* Progressive Grey  · PANTONE 425C  · structural dark surface */
+  /* ===== Manual 1.10 — the seven named colours, and no others ===== */
+  --ci-brown:        #BA4A00;  /* Down to Earth Brown · 1525C · THE accent */
+  --ci-brown-deep:   #8A3200;  /* Honest Brown        · 7526C · dark ground */
+  --ci-brown-red:    #A33012;  /* Compassion Brown    · 174C  · second accent */
+  --ci-yellow:       #F4D03F;  /* Hopeful Yellow      · 129C  · accent ON DARK */
+  --ci-yellow-calm:  #F5B041;  /* Calm Yellow         · 143C  · display-size accent */
+  --ci-yellow-mellow:#EB984E;  /* Mellow Yellow       · 157C  · decorative numerals */
+  --ci-grey:         #58595B;  /* Progressive Grey    · 425C  · muted text */
 
-  /* --- §1.10 SECONDARY COLOURS — fills only, never text (always #231f20 on top) --- */
-  --pmp-yellow: #f4d03f;       /* Hopeful Yellow · PANTONE 129C */
-  --pmp-yellow-calm: #f5b041;  /* Calm Yellow    · PANTONE 143C */
-  --pmp-yellow-mellow: #eb984e;/* Mellow Yellow  · PANTONE 157C */
+  /* ===== Interface depth the print manual does not cover — derived ===== */
+  --pmp-hero:      #7A2C00;  /* hero ground: Honest Brown one step lighter */
+  --pmp-ivory:     #F8F6F3;  /* page ground, warm off-white */
+  --pmp-paper:     #FFFFFF;  /* card / panel surface */
+  --pmp-line:      #E5DDD5;  /* warm hairline */
+  --pmp-ink:       #2F2B28;  /* body text, warm near-black */
+  --pmp-ink-muted: #58595B;  /* Progressive Grey */
+  --pmp-on-yellow: #231F20;  /* the only text colour the manual sets on yellow */
 
-  /* --- neutrals derived from CI usage, not invented --- */
-  --pmp-ink: #414042;          /* 90% black — the copy colour used throughout CI collateral */
-  --pmp-ink-muted: #58595b;    /* Progressive Grey; 7.02:1 on white (the manual's own #77787b fails AA) */
-  --pmp-on-yellow: #231f20;    /* rich black — the only text colour the CI sets on yellow */
-  --pmp-paper: #ffffff;
-  --pmp-ivory: #ffffff;        /* CI: surface is pure white — no cream, no beige */
-  --pmp-line: #e2ddd7;
+  /* ===== Legacy aliases onto the manual colours ===== */
+  --pmp-brown: var(--ci-brown);
+  --pmp-brown-deep: var(--ci-brown-deep);
+  --pmp-brown-red: var(--ci-brown-red);
+  --pmp-grey: var(--ci-grey);
+  --pmp-yellow: var(--ci-yellow);
+  --pmp-yellow-calm: var(--ci-yellow-calm);
+  --pmp-yellow-mellow: var(--ci-yellow-mellow);
+  --pmp-brand: var(--ci-brown);
+  --pmp-brand-deep: var(--ci-brown-deep);
+  --pmp-grey-structural: var(--ci-grey);
+  --pmp-ink-deep: var(--pmp-ink);
+  --pmp-sage: var(--ci-grey);
 
-  /* legacy aliases so older rules keep resolving to CI colours */
-  --pmp-brand: var(--pmp-brown);
-  --pmp-brand-deep: var(--pmp-brown-deep);
-  --pmp-grey-structural: var(--pmp-grey);
-  --pmp-ink-deep: #3f4042;  /* deepest structural tone: 90% black family */
-  --pmp-sage: #8d8e90;
+  /* ===== Manual 1.11 — Avenir, Light/Medium/Black = 300/500/900. No serif. ===== */
+  --font-ui:      "Avenir Next", "Avenir", "Nunito Sans", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-display: "Avenir Next", "Avenir", "Nunito Sans", "Noto Sans SC", "Segoe UI", sans-serif;
+  --font-zh:      "Noto Sans SC", "Avenir Next", "Avenir", sans-serif;
+  --font-brush:   "Noto Sans SC", sans-serif;
 
-  /* --- §1.11 TYPOGRAPHY — Avenir for all collaterals including digital.
-     Avenir ships with macOS/iOS, so Apple users get the real face; Nunito Sans
-     is the closest widely-available substitute elsewhere. No serif is sanctioned. --- */
-  --font-display: Avenir, "Avenir Next", "Nunito Sans", "Segoe UI", sans-serif;
-  --font-ui: Avenir, "Avenir Next", "Nunito Sans", "Segoe UI", sans-serif;
-  --font-zh: "Noto Sans SC", Avenir, "Avenir Next", sans-serif; /* no CJK face is specified in the CI — flagged */
-  --font-brush: "Noto Sans SC", sans-serif;
-
-  --shadow-soft: 0 7px 22px rgba(65, 64, 66, 0.07);
-  --shadow-lift: 0 14px 34px rgba(65, 64, 66, 0.13);
+  --shadow-soft: 0 7px 22px rgba(47, 58, 52, 0.055);
+  --shadow-lift: 0 14px 34px rgba(47, 58, 52, 0.11);
   --radius-panel: 4px;
   --radius-pill: 999px;
 
@@ -118,9 +122,9 @@ p { margin: 0 0 1em; }
 .eyebrow::before { content: ""; width: 34px; height: 1px; background: var(--pmp-brand); }
 .eyebrow--center { justify-content: center; }
 .eyebrow--center::after { content: ""; width: 34px; height: 1px; background: var(--pmp-brand); }
-.section--brand .eyebrow, .hero .eyebrow { color: var(--pmp-yellow-calm); }
+.section--brand .eyebrow, .hero .eyebrow { color: var(--ci-yellow); }
 .section--brand .eyebrow::before, .hero .eyebrow::before,
-.section--brand .eyebrow::after, .hero .eyebrow::after { background: var(--pmp-yellow-calm); }
+.section--brand .eyebrow::after, .hero .eyebrow::after { background: var(--ci-yellow); }
 
 /* chapter numeral — 01 · 壹 */
 .chapter {
@@ -130,7 +134,7 @@ p { margin: 0 0 1em; }
 .chapter b { font-family: var(--font-display); font-style: normal; font-weight: 500; font-size: 44px; line-height: 1; letter-spacing: 0; }
 .chapter span { font-family: var(--font-zh); font-size: 15px; letter-spacing: .5em; color: var(--pmp-ink-muted); }
 .chapter::after { content: ""; flex: 1; height: 1px; background: var(--pmp-line); align-self: center; }
-.section--brand .chapter span { color: rgba(255,255,255,.55); }
+.section--brand .chapter span { color: rgba(255,255,255,.9); }
 .section--brand .chapter::after { background: rgba(255,255,255,.18); }
 
 /* Stamp seal is RESERVED by the CI (4.1) for official documents, wayfinders
@@ -194,7 +198,7 @@ p { margin: 0 0 1em; }
 .topbar .lang a, .topbar .lang span {
   display: inline-flex; align-items: center; justify-content: center;
   padding: 6px 10px; min-width: 40px; font-size: 12.5px; font-weight: 700;
-  color: rgba(255,255,255,.78); border-radius: 3px;
+  color: rgba(255,255,255,.9); border-radius: 3px;
 }
 .topbar .lang a:hover { color: #fff; background: rgba(255,255,255,.14); text-decoration: none; }
 .topbar .lang [aria-current="true"] { background: rgba(255,255,255,.18); color: #fff; text-decoration: none; }
@@ -286,7 +290,7 @@ html.js .splash.done { opacity: 0; visibility: hidden; pointer-events: none; tra
 .brand__name b { display: block; font-weight: 800; font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--pmp-brand); }
 .brand__name small { display: block; font-family: var(--font-zh); font-size: 11.5px; font-weight: 500; letter-spacing: .3em; color: #58595b; margin-top: 5px; }
 .site-footer .brand__name b { color: var(--pmp-yellow-calm); }
-.site-footer .brand__name small { color: rgba(255, 255, 255, 0.6); }
+.site-footer .brand__name small { color: rgba(255,255,255,.9); }
 .footer-logo { display: inline-block; background: var(--pmp-paper); border-radius: 4px; padding: 20px 24px 16px; margin-top: 18px; }
 .footer-logo img { display: block; width: 150px; height: auto; }
 
@@ -357,7 +361,7 @@ html.js .splash.done { opacity: 0; visibility: hidden; pointer-events: none; tra
 /* ---------- Heroes ---------- */
 .hero {
   position: relative; overflow: hidden;
-  background: var(--pmp-brown);
+  background: var(--pmp-hero);
   color: #fff;
 }
 .hero--photo .hero__bg { position: absolute; inset: 0; z-index: 0; }
@@ -372,16 +376,16 @@ html.js .splash.done { opacity: 0; visibility: hidden; pointer-events: none; tra
   letter-spacing: -0.01em; margin-bottom: 24px; line-height: 1.0;
 }
 .hero h1 em { font-style: normal; color: var(--pmp-yellow-calm); }
-.hero h1 .zh { font-family: var(--font-zh); display: block; font-size: .34em; font-weight: 500; letter-spacing: .5em; color: rgba(255,255,255,.75); margin-top: 22px; line-height: 1.6; }
-.hero__sub { font-size: clamp(16px, 1.55vw, 19px); color: rgba(255, 255, 255, 0.84); max-width: 54ch; margin-bottom: 38px; line-height: 1.75; }
+.hero h1 .zh { font-family: var(--font-zh); display: block; font-size: .34em; font-weight: 500; letter-spacing: .5em; color: rgba(255,255,255,.9); margin-top: 22px; line-height: 1.6; }
+.hero__sub { font-size: clamp(16px, 1.55vw, 19px); color: rgba(255,255,255,.9); max-width: 54ch; margin-bottom: 38px; line-height: 1.75; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 .hero--page .hero__inner { padding: clamp(64px, 9vw, 112px) 0; }
 
 /* legacy decorative rings (inner pages) — quieter now */
 .hero__rings { position: absolute; right: -140px; top: 50%; transform: translateY(-50%); z-index: 1; opacity: .35; pointer-events: none; }
 
-.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; letter-spacing: .04em; color: rgba(255, 255, 255, 0.6); margin-bottom: 26px; }
-.crumbs a { color: rgba(255, 255, 255, 0.85); }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 12.5px; letter-spacing: .04em; color: rgba(255,255,255,.9); margin-bottom: 26px; }
+.crumbs a { color: rgba(255,255,255,.9); }
 .crumbs a:hover { color: var(--pmp-yellow-calm); }
 .crumbs span[aria-hidden] { opacity: 0.5; }
 
@@ -395,7 +399,7 @@ html.js .splash.done { opacity: 0; visibility: hidden; pointer-events: none; tra
 .section-head h2 { font-size: clamp(30px, 3.8vw, 48px); }
 .section-head h2 .zh { font-family: var(--font-zh); font-size: .5em; font-weight: 500; letter-spacing: .35em; color: var(--pmp-brand-deep); display: block; margin-top: 10px; }
 .section-head p { color: var(--pmp-ink-muted); font-size: 17px; max-width: 60ch; margin-bottom: 0; }
-.section--brand .section-head p { color: rgba(255, 255, 255, 0.78); }
+.section--brand .section-head p { color: rgba(255,255,255,.9); }
 .section--brand .section-head h2 .zh { color: var(--pmp-yellow-calm); }
 .section-head--center { margin-left: auto; margin-right: auto; text-align: center; }
 .section-head--center p { margin-left: auto; margin-right: auto; }
@@ -455,7 +459,7 @@ img[src*="locations-product-"] { object-position: 50% 12%; }
 .section--brand .stat { border-color: rgba(255,255,255,.16); }
 .section--brand .stat__num { color: #fff; }
 .section--brand .stat__num small { color: var(--pmp-yellow-calm); }
-.section--brand .stat p { color: rgba(255, 255, 255, 0.72); }
+.section--brand .stat p { color: rgba(255,255,255,.9); }
 @media (max-width: 1024px) {
   .stats { grid-template-columns: 1fr 1fr; gap: 34px 0; }
   .stats .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -529,7 +533,7 @@ html.js .accordion__item:not(.open) .accordion__a { display: none; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--pmp-line); border-radius: var(--radius-panel); background: var(--pmp-paper); }
 table.pmp { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 table.pmp th {
-  background: #ede7dd; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em;
+  background: var(--pmp-ivory); text-transform: uppercase; font-size: 10px; letter-spacing: 0.1em;
   color: var(--pmp-ink); text-align: left; padding: 13px 18px; white-space: nowrap;
 }
 table.pmp td { padding: 15px 18px; border-top: 1px solid var(--pmp-line); vertical-align: top; }
@@ -550,7 +554,7 @@ table.pmp td:first-child { font-family: var(--font-display); font-weight: 500; f
 .section--brand .pullquote blockquote { color: #ffffff; }
 .section--brand .pullquote blockquote .zh { color: var(--pmp-yellow-calm); }
 .pullquote figcaption { margin-top: 26px; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--pmp-ink-muted); }
-.section--brand .pullquote figcaption { color: rgba(255,255,255,.55); }
+.section--brand .pullquote figcaption { color: rgba(255,255,255,.9); }
 
 /* ---------- Pills ---------- */
 .pill { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 14px; border-radius: 2px; background: none; border: 1px solid var(--pmp-brand); color: var(--pmp-brand-deep); }
@@ -564,8 +568,8 @@ table.pmp td:first-child { font-family: var(--font-display); font-weight: 500; f
 .cta-band .hero__actions { justify-content: center; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--pmp-grey); color: rgba(255, 255, 255, 0.78); font-size: 14.5px; overflow: hidden; }
-.site-footer a { color: rgba(255, 255, 255, 0.78); }
+.site-footer { background: var(--pmp-grey); color: rgba(255,255,255,.9); font-size: 14.5px; overflow: hidden; }
+.site-footer a { color: rgba(255,255,255,.9); }
 .site-footer a:hover { color: var(--pmp-yellow-calm); }
 .footer-word {
   font-family: var(--font-display); font-weight: 500; font-style: italic;
@@ -577,8 +581,8 @@ table.pmp td:first-child { font-family: var(--font-display); font-weight: 500; f
 .footer-mark { display: inline-block; background: #fff; padding: 14px 18px; border-radius: 3px; }
 .footer-mark img { width: 190px; height: auto; }
 .footer-brand .brand__name { color: #fff; }
-.footer-brand p { max-width: 34ch; margin-top: 16px; color: rgba(255, 255, 255, 0.62); }
-.site-footer h3, .site-footer h4 { color: rgba(255,255,255,.5); font-family: var(--font-ui); font-size: 11px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 20px; }
+.footer-brand p { max-width: 34ch; margin-top: 16px; color: rgba(255,255,255,.9); }
+.site-footer h3, .site-footer h4 { color: rgba(255,255,255,.9); font-family: var(--font-ui); font-size: 11px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 20px; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 .footer-contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 .footer-contact li { display: flex; gap: 11px; align-items: flex-start; }
@@ -589,8 +593,8 @@ table.pmp td:first-child { font-family: var(--font-display); font-weight: 500; f
   display: grid; place-items: center; transition: border-color 180ms ease, background 180ms ease;
 }
 .footer-social a:hover { border-color: var(--pmp-yellow-calm); background: rgba(245, 176, 65, 0.12); }
-.footer-base { border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 24px 0; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; color: rgba(255, 255, 255, 0.65); }
-.footer-base a { color: rgba(255, 255, 255, 0.65); }
+.footer-base { border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 24px 0; display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,.9); }
+.footer-base a { color: rgba(255,255,255,.9); }
 
 /* ---------- Floating WhatsApp ---------- */
 .float-wa {

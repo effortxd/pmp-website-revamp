@@ -27,13 +27,13 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
     <span class="vmark vmark--dark" aria-hidden="true">万富山庄・自一九九四</span>
     <div class="container">
       <div class="hero__inner">
-        <span class="eyebrow reveal"><?php esc_html_e( 'Kulai · Ulu Choh · Ipoh — since 1994', 'pmp' ); ?></span>
-        <h1 class="reveal" data-delay="60">Where memory<br>is <em>kept beautifully</em>
-          <span class="zh">让每一份传承，被永久铭记</span>
+        <span class="eyebrow reveal"><?php echo esc_html( pmp_home_text( 'pmp_home_hero_eyebrow' ) ); ?></span>
+        <h1 class="reveal" data-delay="60"><?php echo pmp_home_html( 'pmp_home_hero_headline' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <em><?php echo esc_html( pmp_home_text( 'pmp_home_hero_accent' ) ); ?></em>
+          <span class="zh"><?php echo esc_html( pmp_home_text( 'pmp_home_hero_zh' ) ); ?></span>
         </h1>
-        <p class="hero__sub reveal" data-delay="120"><?php esc_html_e( 'For over thirty years, Malaysian families have entrusted us with their most enduring tribute — three garden parks tended in perpetuity, anchored by our 100-acre freehold flagship in Kulai.', 'pmp' ); ?></p>
+        <p class="hero__sub reveal" data-delay="120"><?php echo pmp_home_html( 'pmp_home_hero_sub' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
         <div class="hero__actions reveal" data-delay="180">
-          <a class="btn btn--primary" href="<?php echo esc_url( $pmp_wa_url ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Chat with a care consultant', 'pmp' ); ?></a>
+          <a class="btn btn--primary" href="<?php echo esc_url( $pmp_wa_url ); ?>" target="_blank" rel="noopener"><?php echo esc_html( pmp_home_text( 'pmp_home_hero_cta' ) ); ?></a>
           <a class="tlink" style="color:#f5b041" href="<?php echo esc_url( home_url( '/locations/' ) ); ?>"><?php esc_html_e( 'Visit our parks', 'pmp' ); ?></a>
         </div>
       </div>
@@ -45,19 +45,30 @@ $pmp_wa_url = pmp_wa_link( 'Hello! I would like to learn more about Perpetual Me
     <div class="container">
       <div class="split" style="align-items:start">
         <div class="reveal">
-          <div class="chapter"><b>01</b><span>始于孝心</span></div>
-          <h2 style="font-size:clamp(30px,3.6vw,46px)">It begins with<br>filial love</h2>
+          <div class="chapter"><b>01</b><span><?php echo esc_html( pmp_home_text( 'pmp_home_open_chapter' ) ); ?></span></div>
+          <h2 style="font-size:clamp(30px,3.6vw,46px)"><?php echo pmp_home_html( 'pmp_home_open_heading' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
         </div>
         <div class="reveal" data-delay="80">
-          <p class="dropcap" style="font-size:17.5px"><?php esc_html_e( 'Planning a resting place is one of the quietest acts of love a family can perform — for a parent, for a partner, or thoughtfully, for oneself. Since 1994 we have walked beside families at both moments: the unhurried years of planning ahead, and the tender days when a farewell comes suddenly.', 'pmp' ); ?></p>
-          <p class="muted"><?php esc_html_e( 'However you arrive at our gate, you will find the same thing: gardens kept beautiful, traditions kept alive, and people who understand.', 'pmp' ); ?></p>
+          <p class="dropcap" style="font-size:17.5px"><?php echo pmp_home_html( 'pmp_home_open_p1' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
+          <p class="muted"><?php echo pmp_home_html( 'pmp_home_open_p2' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
         </div>
       </div>
       <div class="stats" style="margin-top:clamp(44px,6vw,72px)">
-        <div class="stat reveal"><div class="stat__num">1994</div><p><?php esc_html_e( "Our flagship Kulai park opens — the first memorial park in Malaysia's south.", 'pmp' ); ?></p></div>
-        <div class="stat reveal" data-delay="60"><div class="stat__num">160<small>acres</small></div><p><?php esc_html_e( 'Of landscaped parkland across Kulai, Ulu Choh and Ipoh.', 'pmp' ); ?></p></div>
-        <div class="stat reveal" data-delay="120"><div class="stat__num">60,000<small>+</small></div><p><?php esc_html_e( 'Niches and burial plots of capacity across our three memorial parks.', 'pmp' ); ?></p></div>
-        <div class="stat reveal" data-delay="180"><div class="stat__num">Freehold</div><p><?php esc_html_e( 'Our flagship Kulai park rests on 100 freehold acres — foundations that last.', 'pmp' ); ?></p></div>
+<?php
+$pmp_stats = array(
+	array( 'key' => 'stat1', 'delay' => '' ),
+	array( 'key' => 'stat2', 'delay' => '60' ),
+	array( 'key' => 'stat3', 'delay' => '120' ),
+	array( 'key' => 'stat4', 'delay' => '180' ),
+);
+
+foreach ( $pmp_stats as $pmp_stat ) :
+	$pmp_stat_unit = pmp_home_text( 'pmp_home_' . $pmp_stat['key'] . '_unit' );
+	?>
+        <div class="stat reveal"<?php echo '' !== $pmp_stat['delay'] ? ' data-delay="' . esc_attr( $pmp_stat['delay'] ) . '"' : ''; ?>><div class="stat__num"><?php echo esc_html( pmp_home_text( 'pmp_home_' . $pmp_stat['key'] . '_num' ) ); ?><?php echo '' !== $pmp_stat_unit ? '<small>' . esc_html( $pmp_stat_unit ) . '</small>' : ''; ?></div><p><?php echo esc_html( pmp_home_text( 'pmp_home_' . $pmp_stat['key'] . '_text' ) ); ?></p></div>
+	<?php
+endforeach;
+?>
       </div>
     </div>
   </section>

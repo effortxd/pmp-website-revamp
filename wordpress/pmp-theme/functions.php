@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMP_THEME_VERSION', '1.1.0' );
+define( 'PMP_THEME_VERSION', '1.1.1' );
 
 /**
  * Theme setup: supports, menus.
@@ -35,7 +35,7 @@ add_action( 'after_setup_theme', 'pmp_setup' );
 function pmp_enqueue_assets() {
 	wp_enqueue_style(
 		'pmp-fonts',
-		'https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,wght@0,300;0,400;0,600;0,700;0,900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap',
 		array(),
 		null
 	);
@@ -233,3 +233,4 @@ function pmp_wa_link( $message = '' ) {
 require get_template_directory() . '/inc/post-types.php';
 require get_template_directory() . '/inc/meta-boxes.php';
 require get_template_directory() . '/inc/import-products.php';
+require get_template_directory() . '/inc/customizer-home.php';
