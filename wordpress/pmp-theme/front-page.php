@@ -142,35 +142,44 @@ endforeach;
         <h2><?php esc_html_e( 'Three parks, one standard of care', 'pmp' ); ?></h2>
         <p><?php esc_html_e( 'Each park is a landscaped sanctuary with its own character — visit any of them, any day, 9am to 5pm. No appointment needed.', 'pmp' ); ?></p>
       </div>
-      <div class="panorama">
-        <a class="panorama__item reveal" href="<?php echo esc_url( home_url( '/locations/#kulai' ) ); ?>">
-          <span class="panorama__num" aria-hidden="true">壹</span>
-          <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-kulai.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Kulai', 'pmp' ); ?>" loading="lazy"></div>
-          <div class="panorama__body">
-            <span class="panorama__meta"><?php esc_html_e( 'Est. 1994 · 100 acres · Johor', 'pmp' ); ?></span>
-            <h3>Kulai <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">古来</span></h3>
-            <p>Our freehold flagship — the first memorial park in Malaysia's south, home to burial plots, garden niches and HDL 恒定楼.</p>
-          </div>
-        </a>
-        <a class="panorama__item reveal" href="<?php echo esc_url( home_url( '/locations/#ulu-choh' ) ); ?>">
-          <span class="panorama__num" aria-hidden="true">贰</span>
-          <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-uluchoh.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Ulu Choh', 'pmp' ); ?>" loading="lazy"></div>
-          <div class="panorama__body">
-            <span class="panorama__meta"><?php esc_html_e( 'Est. 2015 · 10 acres · Pontian', 'pmp' ); ?></span>
-            <h3>Ulu Choh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">乌鲁槽</span></h3>
-            <p><?php esc_html_e( 'Six themed columbarium buildings with some 40,000 niches, a crematorium, two funeral parlours and a Tua Pek Kong temple.', 'pmp' ); ?></p>
-          </div>
-        </a>
-        <a class="panorama__item reveal" href="<?php echo esc_url( home_url( '/locations/#ipoh' ) ); ?>">
-          <span class="panorama__num" aria-hidden="true">叁</span>
-          <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-ipoh.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Ipoh', 'pmp' ); ?>" loading="lazy"></div>
-          <div class="panorama__body">
-            <span class="panorama__meta"><?php esc_html_e( 'Est. 2014 · 50 acres · Perak', 'pmp' ); ?></span>
-            <h3>Ipoh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">怡保</span></h3>
-            <p>Fifty acres in the Kinta Valley — 4,000 burial plots, 16,900 niches, and the new Guan Hao Park 观好园.</p>
-          </div>
-        </a>
-      </div>
+      <?php
+		$pmp_panorama = function_exists( 'pmp_render_park_panorama' ) ? pmp_render_park_panorama() : '';
+
+		if ( '' !== $pmp_panorama ) :
+			echo $pmp_panorama; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in pmp_render_park_panorama().
+		else :
+			// No park has been published yet, so the prototype's three parks stand in.
+			?>
+        <div class="panorama">
+          <a class="panorama__item reveal" href="<?php echo esc_url( home_url( '/locations/#kulai' ) ); ?>">
+            <span class="panorama__num" aria-hidden="true">壹</span>
+            <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-kulai.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Kulai', 'pmp' ); ?>" loading="lazy"></div>
+            <div class="panorama__body">
+              <span class="panorama__meta"><?php esc_html_e( 'Est. 1994 · 100 acres · Johor', 'pmp' ); ?></span>
+              <h3>Kulai <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">古来</span></h3>
+              <p>Our freehold flagship — the first memorial park in Malaysia's south, home to burial plots, garden niches and HDL 恒定楼.</p>
+            </div>
+          </a>
+          <a class="panorama__item reveal" href="<?php echo esc_url( home_url( '/locations/#ulu-choh' ) ); ?>">
+            <span class="panorama__num" aria-hidden="true">贰</span>
+            <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-uluchoh.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Ulu Choh', 'pmp' ); ?>" loading="lazy"></div>
+            <div class="panorama__body">
+              <span class="panorama__meta"><?php esc_html_e( 'Est. 2015 · 10 acres · Pontian', 'pmp' ); ?></span>
+              <h3>Ulu Choh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">乌鲁槽</span></h3>
+              <p><?php esc_html_e( 'Six themed columbarium buildings with some 40,000 niches, a crematorium, two funeral parlours and a Tua Pek Kong temple.', 'pmp' ); ?></p>
+            </div>
+          </a>
+          <a class="panorama__item reveal" href="<?php echo esc_url( home_url( '/locations/#ipoh' ) ); ?>">
+            <span class="panorama__num" aria-hidden="true">叁</span>
+            <div class="panorama__media"><img src="https://cms.perpetual.com.my/assets/images/location/locations-product-ipoh.png" alt="<?php esc_attr_e( 'Perpetual Memorial Park Ipoh', 'pmp' ); ?>" loading="lazy"></div>
+            <div class="panorama__body">
+              <span class="panorama__meta"><?php esc_html_e( 'Est. 2014 · 50 acres · Perak', 'pmp' ); ?></span>
+              <h3>Ipoh <span class="zh" style="font-family:var(--font-zh);font-size:.7em;color:var(--pmp-brand-deep)">怡保</span></h3>
+              <p>Fifty acres in the Kinta Valley — 4,000 burial plots, 16,900 niches, and the new Guan Hao Park 观好园.</p>
+            </div>
+          </a>
+        </div>
+      <?php endif; ?>
     </div>
   </section>
 

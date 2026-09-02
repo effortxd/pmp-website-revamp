@@ -1,0 +1,681 @@
+# Chinese (China) translation for the Perpetual Memorial Park theme.
+# Taken from the approved Chinese of the prototype pages in zh/.
+#
+# Rebuild with: python scripts/build-translations.py
+msgid ""
+msgstr ""
+"Project-Id-Version: PMP\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: inc/render.php
+msgid "Kulai, Johor"
+msgstr "柔佛古来"
+
+#: inc/render.php
+msgid "Ulu Choh, Johor"
+msgstr "柔佛乌鲁槽"
+
+#: inc/render.php
+msgid "Ipoh, Perak"
+msgstr "霹雳怡保"
+
+#: inc/render.php
+msgid "Est. %s"
+msgstr "%s年创立"
+
+#: inc/render.php
+msgid "Plan a %s visit"
+msgstr "预约参观%s山庄"
+
+#: inc/render.php
+msgid "Aerial tour of %s"
+msgstr "%s空中航拍导览"
+
+#: inc/render.php
+msgid "First conversations"
+msgstr "从第一次交谈开始"
+
+#: inc/render.php
+msgid "New to planning a resting place? These are the questions most families begin with."
+msgstr "初次为家人规划安息之地？大多数家庭，都是从这几个问题开始的。"
+
+#: inc/render.php
+msgid "Coming to see us"
+msgstr "欢迎莅临园区"
+
+#: inc/render.php
+msgid "Our parks are open every day of the year, and you are always welcome to walk the grounds first."
+msgstr "三园全年无休、每日开放，欢迎先来园中走走，亲身感受这里的宁静。"
+
+#: inc/render.php
+msgid "Prices, plans and peace of mind"
+msgstr "价格、方案与安心"
+
+#: inc/render.php
+msgid "Clear figures, gentle payment plans, and room to change your mind."
+msgstr "清晰的价格、轻松的分期方案，还有从容转圜的余地。"
+
+#: inc/render.php
+msgid "Care, customs and ceremonies"
+msgstr "关怀、礼俗与法会"
+
+#: inc/render.php
+msgid "From funeral arrangements to annual rites, we are beside you at every step."
+msgstr "从殡葬安排到年度法会，每一步，我们都伴您同行。"
+
+#: inc/render.php
+msgid "T&Cs apply — chat with a consultant for current terms."
+msgstr "优惠受条款与条件约束——最新详情请咨询关怀顾问。"
+
+#: inc/render.php
+msgid "Ask about this promotion"
+msgstr "咨询此优惠"
+
+#: inc/render.php
+msgid "Read the story"
+msgstr "阅读全文"
+
+#: front-page.php
+msgid "Visit our parks"
+msgstr "莅临万富三园"
+
+#: front-page.php
+msgid "Interior hall of Heng Ding Lou, the premium columbarium at Kulai"
+msgstr "古来旗舰园区恒定楼五星级骨灰殿内部殿堂"
+
+#: front-page.php
+msgid "Flagship · Kulai"
+msgstr "旗舰 · 古来"
+
+#: front-page.php
+msgid "Discover HDL"
+msgstr "探索恒定楼"
+
+#: front-page.php
+msgid "Landscaped landed burial plots among gardens"
+msgstr "园林环绕的风水土葬福地"
+
+#: front-page.php
+msgid "Feng shui–guided single, double and family plots at Kulai and Ipoh."
+msgstr "古来与怡保的风水福地——单人、双人与家族福地，依风水原则规划。"
+
+#: front-page.php
+msgid "Explore plots"
+msgstr "探索福地"
+
+#: front-page.php
+msgid "Ning Xiang Ge urn compartment hall in Ipoh"
+msgstr "怡保宁祥阁骨灰位殿堂"
+
+#: front-page.php
+msgid "Explore compartments"
+msgstr "探索骨灰位"
+
+#: front-page.php
+msgid "A freehold flagship"
+msgstr "永久地契旗舰园区"
+
+#: front-page.php
+msgid "Feng shui–guided grounds"
+msgstr "风水布局的园林"
+
+#: front-page.php
+msgid "Gentle pre-planning"
+msgstr "从容的提前规划"
+
+#: front-page.php
+msgid "Our promises in full"
+msgstr "了解我们的完整承诺"
+
+#: front-page.php
+msgid "Gardens and memorial grounds at Perpetual Memorial Park Kulai"
+msgstr "古来万富山庄的园林与墓园景致"
+
+#: front-page.php
+msgid "Three parks, one standard of care"
+msgstr "万富三园，同一份悉心关怀"
+
+#: front-page.php
+msgid "Each park is a landscaped sanctuary with its own character — visit any of them, any day, 9am to 5pm. No appointment needed."
+msgstr "每一座园区皆是独具特色的风景庇护地——每日开放 9am–5pm，欢迎随时莅临，无需预约。"
+
+#: front-page.php
+msgid "Perpetual Memorial Park Kulai"
+msgstr "古来万富山庄"
+
+#: front-page.php
+msgid "Est. 1994 · 100 acres · Johor"
+msgstr "始于1994 · 占地100英亩 · 柔佛"
+
+#: front-page.php
+msgid "Perpetual Memorial Park Ulu Choh"
+msgstr "乌鲁槽万富山庄"
+
+#: front-page.php
+msgid "Est. 2015 · 10 acres · Pontian"
+msgstr "始于2015 · 占地10英亩 · 笨珍"
+
+#: front-page.php
+msgid "Six themed columbarium buildings with some 40,000 niches, a crematorium, two funeral parlours and a Tua Pek Kong temple."
+msgstr "六栋独特主题骨灰楼，可容纳约40,000个骨灰位，并设有火化场、两间庄严殡仪馆与大伯公庙。"
+
+#: front-page.php
+msgid "Perpetual Memorial Park Ipoh"
+msgstr "怡保万富山庄"
+
+#: front-page.php
+msgid "Est. 2014 · 50 acres · Perak"
+msgstr "始于2014 · 占地50英亩 · 霹雳"
+
+#: front-page.php
+msgid "We give what we take"
+msgstr "取之社会，用之社会"
+
+#: front-page.php
+msgid "About our giving back"
+msgstr "了解我们的公益之路"
+
+#: front-page.php
+msgid "The Perpetual Care programme · since 2010"
+msgstr "Perpetual Care 公益项目 · 始于2010"
+
+#: front-page.php
+msgid "From Qingming to funeral rites, our writers and photographers document the customs that give remembrance its meaning — written first in 中文, with English editions for many of the guides."
+msgstr "从清明祭祖到殡葬礼俗，我们以镜头记录传统遗迹，书写文化历史，发现继承传统的美好——文章以中文撰写，多数亦备英文版本。"
+
+#: front-page.php
+msgid "Festivals of remembrance"
+msgstr "追思节庆"
+
+#: front-page.php
+msgid "Read about festivals"
+msgstr "阅读节庆专题"
+
+#: front-page.php
+msgid "Customs, explained"
+msgstr "读懂习俗"
+
+#: front-page.php
+msgid "Browse the guides"
+msgstr "浏览习俗指南"
+
+#: front-page.php
+msgid "Park ceremonies"
+msgstr "园区法会"
+
+#: front-page.php
+msgid "Ullambana observances, chanting assemblies and community gatherings across our three parks."
+msgstr "万富三园的盂兰盛会、共修法会与社区聚会。"
+
+#: front-page.php
+msgid "Chat on WhatsApp"
+msgstr "WhatsApp 联系我们"
+
+#: header.php
+msgid "About"
+msgstr "关于我们"
+
+#: header.php
+msgid "Plan Ahead"
+msgstr "提前规划"
+
+#: header.php
+msgid "All Products & Pricing"
+msgstr "万富产品"
+
+#: header.php
+msgid "Landed Burial Plots"
+msgstr "万富福地"
+
+#: header.php
+msgid "Urn Compartments"
+msgstr "万富骨灰位"
+
+#: header.php
+msgid "HDL · Heng Ding Lou"
+msgstr "HDL · 恒定楼"
+
+#: header.php
+msgid "Promotions"
+msgstr "万富优惠"
+
+#: header.php
+msgid "Our Parks"
+msgstr "万富三园"
+
+#: header.php
+msgid "Traditions"
+msgstr "万富传承"
+
+#: header.php
+msgid "News & Events"
+msgstr "万富活动"
+
+#: header.php
+msgid "FAQ"
+msgstr "常见问答"
+
+#: header.php
+msgid "Contact"
+msgstr "联系我们"
+
+#: header.php
+msgid "Skip to content"
+msgstr "跳至内容"
+
+#: header.php
+msgid "Perpetual Memorial Park 万富山庄 home"
+msgstr "万富山庄首页"
+
+#: header.php
+msgid "Main"
+msgstr "主导航"
+
+#: header.php
+msgid "WhatsApp Us"
+msgstr "WhatsApp 联系我们"
+
+#: header.php
+msgid "Menu"
+msgstr "菜单"
+
+#: footer.php
+msgid "Every legacy, remembered."
+msgstr "让每一份传承，被永久铭记"
+
+#: footer.php
+msgid "Caring for families across generations since 1994 — three serene memorial parks in Kulai, Ulu Choh and Ipoh, tended with care in perpetuity."
+msgstr "自1994年起，世代守护每一个家庭——古来、乌鲁槽与怡保三座宁静山庄，永续用心照料。"
+
+#: footer.php
+msgid "Xiaohongshu"
+msgstr "小红书"
+
+#: footer.php
+msgid "Discover"
+msgstr "探索万富"
+
+#: footer.php
+msgid "About Us"
+msgstr "关于我们"
+
+#: footer.php
+msgid "Preserving Traditions"
+msgstr "万富传承"
+
+#: footer.php
+msgid "Careers"
+msgstr "职业发展"
+
+#: footer.php
+msgid "Speak with us"
+msgstr "联系我们"
+
+#: footer.php
+msgid "Hotline"
+msgstr "热线"
+
+#: footer.php
+msgid "Parks: Kulai · Ulu Choh · Ipoh — open 9am–5pm, every day"
+msgstr "纪念园：古来 · 乌鲁槽 · 怡保 — 每日上午9时至下午5时"
+
+#: footer.php
+msgid "Head office: Petaling Jaya"
+msgstr "总办事处：八打灵再也"
+
+#: footer.php
+msgid "Chat with a care consultant"
+msgstr "联系关怀顾问"
+
+#: footer.php
+msgid "Privacy Policy"
+msgstr "隐私政策"
+
+#: footer.php
+msgid "Terms of Use"
+msgstr "规则与条件"
+
+#: footer.php
+msgid "Chat with a care consultant on WhatsApp"
+msgstr "通过 WhatsApp 联系关怀顾问"
+
+#: page.php
+msgid "Breadcrumb"
+msgstr "页面路径"
+
+#: page.php
+msgid "Home"
+msgstr "首页"
+
+#: single-pmp_product.php
+msgid "Urn compartment"
+msgstr "骨灰位"
+
+#: single-pmp_product.php
+msgid "Immediate use"
+msgstr "立即使用"
+
+#: page-templates/faq.php
+msgid "Frequently asked questions"
+msgstr "常见问答 · 有问必答"
+
+#: page-templates/parks.php
+msgid "Our parks · Johor & Perak"
+msgstr "万富三园 · 柔佛与霹雳"
+
+#: page-templates/products.php
+msgid "Kulai"
+msgstr "古来"
+
+#: page-templates/products.php
+msgid "Ulu Choh"
+msgstr "乌鲁槽"
+
+#: page-templates/products.php
+msgid "Ipoh"
+msgstr "怡保"
+
+#: page-templates/products.php
+msgid "Urn compartments"
+msgstr "骨灰位"
+
+#: page-templates/products.php
+msgid "Ancestral tablets"
+msgstr "神主牌位"
+
+# Strings the prototype has no paired Chinese for. Fill
+# these in and rebuild the .mo to finish the Chinese side.
+
+#: inc/render.php
+#, fuzzy
+msgid "Hello! I would like to plan a visit to %s."
+msgstr ""
+
+#: inc/render.php
+#, fuzzy
+msgid "Hello! I would like to ask about the %1$s promotion at the %2$s park."
+msgstr ""
+
+#: inc/render.php
+#, fuzzy
+msgid "Hello! I would like to ask about the %s promotion."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "The five-star columbarium — 55,000 square feet of daylight, greenery and quiet craftsmanship, with every niche at eye level — believed to be a first for Malaysia."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "Serene halls across all three parks, and ancestral tablets 神主牌 at Ulu Choh’s Wan Fu Dian 万富殿."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "Kulai has rested on 100 freehold acres since 1994, and every park is maintained in perpetuity."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "parks planned with classical principles of mountain, water and orientation."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "Care included, always"
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "regular cleaning, landscaping and upkeep of gardens, halls and temples come with every plot and niche."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "unhurried guidance, with instalment plans at 0% interest over up to five years."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "Perpetual Care is our giving-back arm, founded in 2010 — donations in kind to orphanages, elderly homes, disability centres and schools around our parks, and dignified funerals given free to those with no one else to provide them."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "No appointments, no obligation — a care consultant is a message away, in English, Bahasa Malaysia or 中文."
+msgstr ""
+
+#: front-page.php
+#, fuzzy
+msgid "Plan a park visit"
+msgstr ""
+
+#: footer.php
+#, fuzzy
+msgid "© %s Perpetual Memorial Park (548627-P). All rights reserved."
+msgstr ""
+
+#: page.php
+#, fuzzy
+msgid "Pages:"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Search results for &ldquo;%s&rdquo;"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "News &amp; stories"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Read more"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Newer entries"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Older entries"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Posts navigation"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Nothing here just yet"
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "New stories from around our parks are on their way. In the meantime, we are always happy to talk."
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Hello! I would like to learn more about Perpetual Memorial Park."
+msgstr ""
+
+#: index.php
+#, fuzzy
+msgid "Back to home"
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "Hello! I was looking for something on the Perpetual Memorial Park website and could not find it. Could you point me the right way?"
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "Page not found"
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "This page has"
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "quietly moved on"
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "The page you were looking for may have been renamed or retired. Everything else remains exactly where it should be — and we are happy to walk you back."
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "Return to the homepage"
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "If you were searching for something in particular"
+msgstr ""
+
+#: 404.php
+#, fuzzy
+msgid "A care consultant can point you the right way within minutes — send us a message on WhatsApp, or call our hotline at %s. Parks are open 9am–5pm, every day."
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Landed plot"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Ancestral tablet"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Single"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Double"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Family"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Other"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Pre-planning"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Instalment"
+msgstr ""
+
+#: single-pmp_product.php
+#, fuzzy
+msgid "Prices are as published and shown as \"from\" figures — final pricing depends on zone, level and position. Please confirm current pricing and availability with a care consultant."
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Ask about this"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Flagship park · Est. 1994 · Freehold"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Est. 2015 · Columbarium park · Pontian"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Est. 2014 · Kinta Valley · Perak"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Every resting place,"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "honestly priced"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "All %d published choices across our three parks — with the price shown, the way it should be. Pre-planning prices are lower, and instalment plans run up to five years at 0%% interest."
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Park"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "All"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Type"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Landed plots"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "For"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "resting places shown"
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "Prices are as published by Perpetual Memorial Park and shown as \"from\" figures — final pricing depends on zone, level and position. Please confirm current pricing and availability with a care consultant."
+msgstr ""
+
+#: page-templates/products.php
+#, fuzzy
+msgid "(%d choices)"
+msgstr ""
+
+#: page-templates/promotions.php
+#, fuzzy
+msgid "Current promotions"
+msgstr ""

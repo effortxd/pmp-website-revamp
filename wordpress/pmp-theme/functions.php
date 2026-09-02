@@ -9,12 +9,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PMP_THEME_VERSION', '1.1.1' );
+define( 'PMP_THEME_VERSION', '1.2.0' );
+
+/**
+ * Load the theme's translations.
+ *
+ * The Chinese catalogue in languages/ is built from the approved wording of
+ * the prototype's own zh/ pages by scripts/build-translations.py.
+ */
+function pmp_load_textdomain() {
+	// WordPress keeps one catalogue per text domain, so a second load is a
+	// no-op until the first is dropped -- which is exactly what a language
+	// change needs.
+	if ( is_textdomain_loaded( 'pmp' ) ) {
+		unload_textdomain( 'pmp' );
+	}
+
+	load_theme_textdomain( 'pmp', get_template_directory() . '/languages' );
+}
+
+/*
+ * Polylang settles the language from the URL before after_setup_theme when the
+ * permalink carries it, but only from the query afterwards when it does not --
+ * a ?page_id= link, a preview, a page set as the front page. It changes the
+ * locale through the locale filter, so no action announces it; loading again
+ * once the query is parsed is what covers both cases.
+ */
+add_action( 'wp', 'pmp_load_textdomain', 1 );
 
 /**
  * Theme setup: supports, menus.
  */
 function pmp_setup() {
+	pmp_load_textdomain();
+
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support(
@@ -233,4 +261,7 @@ function pmp_wa_link( $message = '' ) {
 require get_template_directory() . '/inc/post-types.php';
 require get_template_directory() . '/inc/meta-boxes.php';
 require get_template_directory() . '/inc/import-products.php';
+require get_template_directory() . '/inc/import-media.php';
+require get_template_directory() . '/inc/import-content.php';
 require get_template_directory() . '/inc/customizer-home.php';
+require get_template_directory() . '/inc/render.php';

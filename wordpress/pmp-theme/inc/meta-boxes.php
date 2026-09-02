@@ -260,12 +260,18 @@ function pmp_render_park_meta_box( $post ) {
 	$waze_url = get_post_meta( $post->ID, '_pmp_waze_url', true );
 	$hours    = get_post_meta( $post->ID, '_pmp_hours', true );
 	$name_zh  = get_post_meta( $post->ID, '_pmp_name_zh', true );
+	$short    = get_post_meta( $post->ID, '_pmp_short_name', true );
+	$tenure   = get_post_meta( $post->ID, '_pmp_tenure', true );
+	$note     = get_post_meta( $post->ID, '_pmp_note', true );
 	$products = get_post_meta( $post->ID, '_pmp_products', true );
 	$video    = get_post_meta( $post->ID, '_pmp_video', true );
 
 	pmp_meta_text_field( '_pmp_name_zh', __( 'Chinese Name', 'pmp' ), $name_zh, '万富山庄' );
 	pmp_meta_text_field( '_pmp_est_year', __( 'Established Year', 'pmp' ), $est_year, __( 'e.g. 1994', 'pmp' ) );
 	pmp_meta_text_field( '_pmp_acreage', __( 'Acreage', 'pmp' ), $acreage, __( 'e.g. 100 acres', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_tenure', __( 'Tenure', 'pmp' ), $tenure, __( 'e.g. Freehold — leave blank when it does not apply', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_note', __( 'Descriptor', 'pmp' ), $note, __( 'Opens the eyebrow line, e.g. Flagship park', 'pmp' ) );
+	pmp_meta_text_field( '_pmp_short_name', __( 'Short Name', 'pmp' ), $short, __( 'Used in the WhatsApp button, e.g. Kulai', 'pmp' ) );
 	pmp_meta_text_field( '_pmp_address', __( 'Address', 'pmp' ), $address, __( 'e.g. Lot 785, Jalan Kota Tinggi (6km), 81000 Kulai, Johor', 'pmp' ) );
 	pmp_meta_text_field( '_pmp_hours', __( 'Opening Hours', 'pmp' ), $hours, __( 'e.g. Open 9am–5pm every day', 'pmp' ) );
 	pmp_meta_text_field( '_pmp_maps_url', __( 'Google Maps URL', 'pmp' ), $maps_url, 'https://maps.app.goo.gl/', 'url' );
@@ -290,12 +296,10 @@ function pmp_render_hall_meta_box( $post ) {
 
 	$park       = get_post_meta( $post->ID, '_pmp_park', true );
 	$name_zh    = get_post_meta( $post->ID, '_pmp_name_zh', true );
-	$from_price = get_post_meta( $post->ID, '_pmp_from_price', true );
 	$note       = get_post_meta( $post->ID, '_pmp_note', true );
 
 	pmp_meta_select_field( '_pmp_park', __( 'Park', 'pmp' ), pmp_meta_park_options(), $park );
 	pmp_meta_text_field( '_pmp_name_zh', __( 'Chinese Name', 'pmp' ), $name_zh, '恒定楼' );
-	pmp_meta_text_field( '_pmp_from_price', __( 'From Price', 'pmp' ), $from_price, __( 'e.g. Niches from RM8,888', 'pmp' ) );
 	pmp_meta_text_field( '_pmp_note', __( 'Note', 'pmp' ), $note, __( 'e.g. Now in pre-launch', 'pmp' ) );
 }
 
@@ -450,6 +454,9 @@ function pmp_save_park_meta( $post_id ) {
 	pmp_save_text_meta( $post_id, '_pmp_name_zh' );
 	pmp_save_text_meta( $post_id, '_pmp_est_year' );
 	pmp_save_text_meta( $post_id, '_pmp_acreage' );
+	pmp_save_text_meta( $post_id, '_pmp_tenure' );
+	pmp_save_text_meta( $post_id, '_pmp_note' );
+	pmp_save_text_meta( $post_id, '_pmp_short_name' );
 	pmp_save_text_meta( $post_id, '_pmp_address' );
 	pmp_save_text_meta( $post_id, '_pmp_hours' );
 	pmp_save_text_meta( $post_id, '_pmp_maps_url', true );
@@ -471,7 +478,6 @@ function pmp_save_hall_meta( $post_id ) {
 
 	pmp_save_choice_meta( $post_id, '_pmp_park', pmp_meta_park_options() );
 	pmp_save_text_meta( $post_id, '_pmp_name_zh' );
-	pmp_save_text_meta( $post_id, '_pmp_from_price' );
 	pmp_save_text_meta( $post_id, '_pmp_note' );
 }
 add_action( 'save_post_pmp_hall', 'pmp_save_hall_meta' );
